@@ -127,13 +127,16 @@ TZ=America/Bogota
 
 `TZ` hace que las fechas de los créditos queden en hora de Colombia; el contenedor usa UTC por defecto.
 
-Para cargar la base:
+Para cargar la base (MySQL nunca queda expuesto a internet):
 
-1. Crear un TCP proxy temporal en el servicio MySQL.
-2. Ejecutar `sql/creditos_bbb.sql` y `sql/datos_prueba.sql` contra ese proxy.
-3. Cambiar las claves de los usuarios (`UPDATE usuario SET clave_hash = ...`) por hashes de
-   contraseñas nuevas generadas con `ServContrasenas`.
-4. Eliminar el proxy.
+1. Generar contraseñas nuevas y sus hashes con `ServContrasenas`, y armar un solo SQL con
+   `sql/creditos_bbb.sql`, `sql/datos_prueba.sql` y los `UPDATE usuario SET clave_hash = ...`.
+2. Crear en el proyecto un servicio temporal con la imagen `mysql:8`, política de reinicio `NEVER`,
+   las variables `DB_HOST`, `DB_PORT`, `DB_USER` y `MYSQL_PWD` referenciadas a `${{MySQL.*}}` y ese SQL
+   en base64 en `CARGA_SQL_B64`. Su comando de inicio decodifica el SQL y lo ejecuta con `mysql` por la
+   red privada.
+3. Revisar en su log los conteos (3 empleados, 2 clientes, 1 crédito y 4 usuarios) y eliminar el
+   servicio temporal.
 
 Las contraseñas de `datos_prueba.sql` son solo para uso local y no abren la versión publicada. Las de
 Railway no están en este repo: las tiene el equipo.
