@@ -1,0 +1,598 @@
+<title>Créditos BBB Web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: una columna de documentación técnica; diagramas y tablas anchas hacen scroll propio en pantallas pequeñas */
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --panel: #e9eef6;
+    --ink: #131a26;
+    --muted: #545f72;
+    --line: #c7d0de;
+    --accent: #1d5fd1;
+    --accent-soft: #dde8fb;
+    --ok: #15803d;
+    --ok-soft: #dcefe3;
+    --warn: #a15c07;
+    --warn-soft: #fbeed8;
+    --bad: #b42318;
+    --bad-soft: #fbe3e0;
+    --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d121b; --surface: #141b27; --panel: #1a2332; --ink: #e3e8f1; --muted: #97a3b6; --line: #2d3a4f;
+      --accent: #7aa7f5; --accent-soft: #1b2b48; --ok: #4ade80; --ok-soft: #183526;
+      --warn: #f5b041; --warn-soft: #3a2a10; --bad: #f87171; --bad-soft: #3d1a17;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d121b; --surface: #141b27; --panel: #1a2332; --ink: #e3e8f1; --muted: #97a3b6; --line: #2d3a4f;
+    --accent: #7aa7f5; --accent-soft: #1b2b48; --ok: #4ade80; --ok-soft: #183526;
+    --warn: #f5b041; --warn-soft: #3a2a10; --bad: #f87171; --bad-soft: #3d1a17;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15.5px/1.6 var(--f-body);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 40px 64px;
+  }
+  .page { max-width: 1000px; margin: 0 auto; display: grid; gap: 56px; }
+  h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700; line-height: 1.1; }
+  h2 { font-size: 1.55rem; font-weight: 600; }
+  h3 { font-size: 1.05rem; font-weight: 600; }
+  p { margin: 0; max-width: 68ch; }
+  code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+  code { background: var(--panel); padding: 0.08em 0.35em; border-radius: 4px; }
+  a { color: var(--accent); }
+
+  .eyebrow { font: 500 0.75rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+  header.hero { display: grid; gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  header.hero p { color: var(--muted); font-size: 1.05rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 4px 0 0; }
+  .chips li { font: 500 0.8rem/1 var(--f-mono); border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; background: var(--surface); }
+
+  section { display: grid; gap: 18px; }
+  .section-head { display: grid; gap: 8px; }
+  .section-head p { color: var(--muted); }
+
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; padding: 16px; }
+  .figure svg { display: block; width: 100%; height: auto; }
+  .figure.arch svg { min-width: 760px; }
+  .figure.flujo svg { min-width: 680px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; color: var(--muted); margin-top: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); background: var(--surface); }
+  .sw.core { background: var(--accent-soft); border-color: var(--accent); }
+  .sw.grp { background: var(--panel); }
+
+  svg .grp { fill: var(--panel); stroke: var(--line); }
+  svg .bx { fill: var(--surface); stroke: var(--line); }
+  svg .core { fill: var(--accent-soft); stroke: var(--accent); }
+  svg .st-ok { fill: var(--ok-soft); stroke: var(--ok); }
+  svg .st-warn { fill: var(--warn-soft); stroke: var(--warn); }
+  svg .st-bad { fill: var(--bad-soft); stroke: var(--bad); }
+  svg .wire { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+  svg .tip { fill: var(--muted); }
+  svg text { fill: var(--ink); font-family: var(--f-body); }
+  svg .t-name { font-size: 12.5px; font-weight: 600; }
+  svg .t-big { font-size: 14px; font-weight: 600; font-family: var(--f-display); }
+  svg .t-sub { font-size: 10.5px; fill: var(--muted); font-family: var(--f-mono); }
+  svg .t-grp { font-size: 10.5px; fill: var(--accent); font-family: var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+  svg .t-wire { font-size: 10.5px; fill: var(--muted); font-family: var(--f-mono); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 600 0.75rem/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--panel); }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--f-mono); font-size: 0.86rem; white-space: nowrap; }
+  td .mono { white-space: nowrap; }
+  tr.gap td { text-align: center; color: var(--muted); padding: 4px; }
+  tr.hit td { background: var(--warn-soft); }
+  tr.final td { font-weight: 600; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .card ul, .card ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+  .card p { color: var(--muted); }
+  .card.antes { border-left: 3px solid var(--bad); }
+
+  .formula { font-family: var(--f-mono); font-size: 1.05rem; background: var(--panel); border-radius: 8px; padding: 14px 16px; overflow-x: auto; white-space: nowrap; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+  pre { margin: 0; background: var(--panel); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font: 0.85rem/1.55 var(--f-mono); }
+  .steps { counter-reset: paso; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .steps > li { counter-increment: paso; display: grid; grid-template-columns: 2.2rem 1fr; gap: 12px; align-items: start; }
+  .steps > li::before { content: counter(paso); font: 600 0.95rem/2.2rem var(--f-display); text-align: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); width: 2.2rem; height: 2.2rem; }
+  .steps > li > div { display: grid; gap: 8px; min-width: 0; }
+
+  .uml { display: grid; gap: 28px; }
+  .uml figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+  .uml figcaption { display: grid; gap: 4px; }
+  .uml figcaption p { color: var(--muted); }
+  .figure.uml-img { background: #ffffff; padding: 8px; }
+  .figure.uml-img img { display: block; width: 100%; height: auto; max-width: none; }
+
+  footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+
+<div class="page">
+
+  <header class="hero">
+    <span class="eyebrow">Créditos BBB · Programación IV · Tercer corte</span>
+    <h1>Simulador de créditos BBB en la web</h1>
+    <p>Es la aplicación de consola <code>creditosBBB</code> del segundo corte llevada a la web, con el mismo concepto y las mismas reglas. El asesor registra clientes y les simula un crédito. El sistema lo aprueba o lo rechaza de forma automática, genera la tabla de amortización y liquida el salario de asesores y directores con sus comisiones.</p>
+    <ul class="chips" aria-label="Tecnologías">
+      <li>Java 8</li>
+      <li>Java EE 8 · Servlets 4 + JSP + JSTL</li>
+      <li>JDBC + Commons DBCP2</li>
+      <li>MySQL / MariaDB</li>
+      <li>Bootstrap 4</li>
+      <li>Maven · WAR</li>
+      <li>JUnit 4 · 17 pruebas</li>
+    </ul>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">Del CLI a la web</span>
+      <h2>Qué se conservó y qué cambió</h2>
+      <p>El paquete <code>negocio</code> es el mismo modelo del CLI: las mismas clases, la misma herencia y las mismas fórmulas. Lo nuevo son las capas alrededor: los servlets reemplazan al menú de <code>Scanner</code>, las JSP reemplazan a los <code>System.out.println</code> y MySQL reemplaza a las listas en memoria.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>En el CLI</th><th>En la web</th></tr></thead>
+        <tbody>
+          <tr><td>Menú en consola con <code>Scanner</code></td><td>Barra de navegación y formularios POST con validación</td></tr>
+          <tr><td>Listas en memoria que se pierden al cerrar</td><td>Tablas <code>empleado</code>, <code>cliente</code>, <code>credito</code> y <code>usuario</code> en MySQL, con acceso por DAO JDBC</td></tr>
+          <tr><td>Impresión de "INFORMACION DEL CREDITO"</td><td>Página de detalle con la decisión, el motivo del rechazo, las comisiones y la amortización</td></tr>
+          <tr><td>Tabla de amortización con <code>printf</code></td><td>Tabla HTML que resalta el mes en que los intereses igualan el monto</td></tr>
+          <tr><td>"El plazo necesario es de N meses"</td><td>El mismo cálculo, con un botón para volver a simular con ese plazo</td></tr>
+          <tr><td>Sin usuarios: quien ejecuta el programa lo hace todo</td><td>Inicio de sesión con tres roles (administrador, asesor y director); cada rol ve y hace solo lo suyo</td></tr>
+          <tr><td>Liquidación por consola</td><td>Página de liquidación con el detalle de comisiones por empleado y los totales de la nómina</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">Arquitectura</span>
+      <h2>Capas y dependencias</h2>
+      <p>Es una aplicación MVC por capas. Un filtro fija UTF-8 y otro exige sesión (<code>FiltroAutenticacion</code>); cada servlet comprueba el rol con <code>Acceso</code>, lee el formulario, usa las clases de <code>negocio</code> para simular y decidir, guarda o lee con los DAO y reenvía el resultado a una JSP. Después de cada POST redirige (patrón Post/Redirect/Get) y muestra un mensaje de éxito o de error.</p>
+    </div>
+    <div class="figure arch">
+      <svg viewBox="0 0 960 672" role="img" aria-labelledby="arch-title">
+        <title id="arch-title">Diagrama de arquitectura: navegador, filtros, servlets, vistas JSP, negocio, servicios, DAO y base de datos</title>
+        <defs>
+          <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path class="tip" d="M0,0 L10,5 L0,10 z"/>
+          </marker>
+        </defs>
+
+        <rect class="bx" x="210" y="16" width="300" height="52" rx="8"/>
+        <text class="t-big" x="360" y="38" text-anchor="middle">Navegador</text>
+        <text class="t-sub" x="360" y="56" text-anchor="middle">HTML + Bootstrap 4 · formularios POST</text>
+
+        <path class="wire" d="M360,68 V102" marker-end="url(#flecha)"/>
+        <text class="t-wire" x="370" y="90">HTTP</text>
+        <rect class="bx" x="20" y="104" width="680" height="46" rx="8"/>
+        <text class="t-name" x="36" y="124">FiltroCodificacion · FiltroAutenticacion  ·  @WebFilter("/*")</text>
+        <text class="t-sub" x="36" y="141">UTF-8 en toda petición · sin sesión solo pasa /login; el resto redirige al login</text>
+
+        <path class="wire" d="M360,150 V184" marker-end="url(#flecha)"/>
+        <rect class="grp" x="20" y="186" width="680" height="150" rx="10"/>
+        <text class="t-grp" x="32" y="206">web · controladores</text>
+
+        <rect class="bx" x="32" y="218" width="124" height="74" rx="6"/>
+        <text class="t-name" x="44" y="240">ServletInicio</text>
+        <text class="t-sub" x="44" y="258">/inicio</text>
+        <text class="t-sub" x="44" y="284">contadores</text>
+
+        <rect class="bx" x="166" y="218" width="124" height="74" rx="6"/>
+        <text class="t-name" x="178" y="240">ServletEmpleado</text>
+        <text class="t-sub" x="178" y="258">/empleados</text>
+        <text class="t-sub" x="178" y="284">asesor · director</text>
+
+        <rect class="bx" x="300" y="218" width="124" height="74" rx="6"/>
+        <text class="t-name" x="312" y="240">ServletCliente</text>
+        <text class="t-sub" x="312" y="258">/clientes</text>
+        <text class="t-sub" x="312" y="272">?accion=editar</text>
+        <text class="t-sub" x="312" y="284">CRUD de clientes</text>
+
+        <rect class="core" x="434" y="218" width="124" height="74" rx="6"/>
+        <text class="t-name" x="446" y="240">ServletCredito</text>
+        <text class="t-sub" x="446" y="258">/creditos</text>
+        <text class="t-sub" x="446" y="272">?accion=ver</text>
+        <text class="t-sub" x="446" y="284">simularCredito</text>
+
+        <rect class="bx" x="568" y="218" width="124" height="74" rx="6"/>
+        <text class="t-name" x="576" y="240" textLength="108" lengthAdjust="spacingAndGlyphs">ServletLiquidacion</text>
+        <text class="t-sub" x="580" y="258">/liquidacion</text>
+        <text class="t-sub" x="580" y="284">nómina</text>
+
+        <rect class="bx" x="32" y="300" width="250" height="28" rx="6"/>
+        <text class="t-name" x="44" y="318">ServletLogin</text>
+        <text class="t-sub" x="140" y="318">/login · /logout</text>
+        <rect class="bx" x="292" y="300" width="400" height="28" rx="6"/>
+        <text class="t-name" x="304" y="318">Acceso</text>
+        <text class="t-sub" x="364" y="318">rol y dueño en el servidor · 403 si no</text>
+
+        <path class="wire" d="M700,245 H728" marker-end="url(#flecha)"/>
+        <rect class="bx" x="730" y="186" width="210" height="118" rx="8"/>
+        <text class="t-name" x="744" y="208">Vistas JSP (forward)</text>
+        <text class="t-sub" x="744" y="226">WEB-INF/paginas/</text>
+        <text class="t-sub" x="744" y="246">inicio · empleados</text>
+        <text class="t-sub" x="744" y="262">clientes · creditos</text>
+        <text class="t-sub" x="744" y="278">detalleCredito</text>
+        <text class="t-sub" x="744" y="294">liquidacion · login · error</text>
+        <path class="wire" d="M835,186 V42 H514" marker-end="url(#flecha)"/>
+        <text class="t-wire" x="845" y="120">HTML</text>
+
+        <g transform="translate(0,32)">
+        <path class="wire" d="M200,304 V348" marker-end="url(#flecha)"/>
+        <text class="t-wire" x="210" y="330">simula y decide</text>
+        <path class="wire" d="M560,304 V348" marker-end="url(#flecha)"/>
+        <text class="t-wire" x="570" y="330">lee y guarda</text>
+
+        <rect class="grp" x="20" y="350" width="380" height="200" rx="10"/>
+        <text class="t-grp" x="32" y="370">negocio · modelo del CLI</text>
+        <rect class="bx" x="32" y="382" width="170" height="70" rx="6"/>
+        <text class="t-name" x="44" y="402">Persona</text>
+        <text class="t-sub" x="44" y="420">└ Empleado (abstracta)</text>
+        <text class="t-sub" x="44" y="436">   ├ Asesor   └ Director</text>
+        <text class="t-sub" x="44" y="448">└ Cliente</text>
+        <rect class="core" x="212" y="382" width="176" height="70" rx="6"/>
+        <text class="t-name" x="224" y="402">Credito</text>
+        <text class="t-sub" x="224" y="420">cuota · esAprobado()</text>
+        <text class="t-sub" x="224" y="436">amortización</text>
+        <text class="t-sub" x="224" y="448">plazoAdecuado</text>
+        <rect class="bx" x="32" y="462" width="170" height="76" rx="6"/>
+        <text class="t-name" x="44" y="482">Enums</text>
+        <text class="t-sub" x="44" y="500">tipoCredito (tasa,</text>
+        <text class="t-sub" x="44" y="514">plazo, comisiones)</text>
+        <text class="t-sub" x="44" y="530">Vinculacion</text>
+        <rect class="bx" x="212" y="462" width="176" height="76" rx="6"/>
+        <text class="t-name" x="224" y="482">servicios</text>
+        <text class="t-sub" x="224" y="500">ServLiquidacionSalario</text>
+        <text class="t-sub" x="224" y="514">ServContrasenas</text>
+        <text class="t-sub" x="224" y="530">PBKDF2 · 120 000 it.</text>
+
+        <rect class="grp" x="420" y="350" width="280" height="200" rx="10"/>
+        <text class="t-grp" x="432" y="370">datos · DAO JDBC</text>
+        <rect class="bx" x="432" y="382" width="256" height="28" rx="6"/>
+        <text class="t-name" x="444" y="401">EmpleadoDaoJDBC</text>
+        <rect class="bx" x="432" y="415" width="256" height="28" rx="6"/>
+        <text class="t-name" x="444" y="434">ClienteDaoJDBC</text>
+        <rect class="core" x="432" y="448" width="256" height="28" rx="6"/>
+        <text class="t-name" x="444" y="467">CreditoDaoJDBC</text>
+        <rect class="bx" x="432" y="481" width="256" height="28" rx="6"/>
+        <text class="t-name" x="444" y="500">UsuarioDaoJDBC</text>
+        <rect class="bx" x="432" y="514" width="256" height="28" rx="6"/>
+        <text class="t-name" x="444" y="533">Conexion · pool DBCP2</text>
+
+        <path class="wire" d="M432,462 H412 V417 H390" marker-end="url(#flecha)"/>
+        <text class="t-wire" x="300" y="572">el DAO reconstruye el crédito con asesor.simularCredito()</text>
+
+        <path class="wire" d="M700,525 H738" marker-end="url(#flecha)"/>
+        <text class="t-wire" x="704" y="516">SQL</text>
+        <rect class="bx" x="740" y="430" width="200" height="132" rx="8"/>
+        <text class="t-big" x="756" y="456">MySQL · creditos_bbb</text>
+        <text class="t-sub" x="756" y="480">empleado</text>
+        <text class="t-sub" x="756" y="496">cliente</text>
+        <text class="t-sub" x="756" y="512">credito</text>
+        <text class="t-sub" x="756" y="528">usuario</text>
+        <text class="t-sub" x="756" y="550">localhost:3306</text>
+
+        <rect class="bx" x="20" y="590" width="680" height="34" rx="6"/>
+        <text class="t-sub" x="36" y="611">Tomcat 9 o GlassFish 5 · WAR creditosBBB-web · contexto /creditosBBB-web</text>
+        </g>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i class="sw core"></i>Piezas centrales del crédito</span>
+      <span><i class="sw grp"></i>Paquete Java</span>
+      <span><i class="sw"></i>Clase o recurso</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">Uso</span>
+      <h2>Qué hace cada pantalla</h2>
+      <p>El orden de la barra de navegación sigue el flujo de trabajo: primero los empleados, luego los clientes, después los créditos y al final la liquidación. La barra solo muestra lo que el rol puede usar, pero cada permiso se valida también en el servidor (GET y POST): lo que no corresponde responde 403.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pantalla</th><th>Ruta</th><th>Qué permite</th></tr></thead>
+        <tbody>
+          <tr><td>Iniciar sesión</td><td><span class="mono">/login</span></td><td>Usuario y contraseña. Si fallan, el mensaje es siempre "Usuario o contraseña incorrectos". Al entrar se crea una sesión nueva; <span class="mono">/logout</span> la cierra (solo por POST) y la sesión vence a los 30 minutos sin uso.</td></tr>
+          <tr><td>Inicio</td><td><span class="mono">/inicio</span></td><td>Contadores de empleados, clientes y créditos (aprobados), filtrados según el rol, y la tabla de tipos de crédito.</td></tr>
+          <tr><td>Empleados</td><td><span class="mono">/empleados</span></td><td>El administrador registra asesores y directores con salario básico y retención, y les crea su usuario y contraseña en la misma transacción; también puede asignar usuario a empleados que ya existían. El director solo los consulta. Valida cédula única, usuario único y que la retención no supere el salario.</td></tr>
+          <tr><td>Clientes</td><td><span class="mono">/clientes</span></td><td>El asesor registra al cliente con ingresos, egresos, antigüedad y vinculación. Se ven su cuota máxima (35 %) y si su superávit alcanza. Cada fila tiene <strong>Editar</strong> y <strong>Eliminar</strong>; un cliente con créditos no se puede eliminar.</td></tr>
+          <tr><td>Editar cliente</td><td><span class="mono">/clientes?accion=editar&amp;idCliente=N</span></td><td>Formulario con los datos actuales. Los cambios de ingresos y egresos aplican a los créditos nuevos; los ya registrados conservan los datos con los que se evaluaron.</td></tr>
+          <tr><td>Créditos</td><td><span class="mono">/creditos</span></td><td>Simular un crédito con cliente, asesor, director, tipo, monto y plazo. El formulario propone el plazo mínimo del tipo y el asesor del cliente.</td></tr>
+          <tr><td>Detalle del crédito</td><td><span class="mono">/creditos?accion=ver&amp;idCredito=N</span></td><td>La decisión y su motivo, el plazo adecuado si hace falta, las comisiones y, si se aprueba, la amortización con sus totales.</td></tr>
+          <tr><td>Liquidación</td><td><span class="mono">/liquidacion</span></td><td>El salario de cada empleado: básico menos retención, más la comisión de cada crédito aprobado en el que participó.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="section-head">
+      <h3>Roles y permisos</h3>
+      <p>Las contraseñas se guardan con PBKDF2 (<code>pbkdf2$iteraciones$sal$hash</code>), nunca en claro. Los usuarios de prueba y sus contraseñas están solo en <code>sql/datos_prueba.sql</code>.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pantalla</th><th>Administrador</th><th>Asesor</th><th>Director</th></tr></thead>
+        <tbody>
+          <tr><td>Empleados</td><td>registrar y crear su usuario</td><td>—</td><td>solo ver</td></tr>
+          <tr><td>Clientes</td><td>ver todos</td><td>crear, editar y eliminar los suyos</td><td>ver todos</td></tr>
+          <tr><td>Solicitar crédito</td><td>—</td><td>sí; él queda como asesor</td><td>—</td></tr>
+          <tr><td>Ver créditos</td><td>todos</td><td>los suyos</td><td>todos</td></tr>
+          <tr><td>Liquidación</td><td>la de cualquiera</td><td>solo la propia</td><td>solo la propia</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">Reglas</span>
+      <h2>Cómo se decide un crédito</h2>
+      <p>La decisión es automática: no hay un botón de aprobar. Se revisan dos condiciones en orden, y si la segunda falla el sistema calcula con qué plazo la cuota sí cabría.</p>
+    </div>
+    <div class="figure flujo">
+      <svg viewBox="0 0 860 330" role="img" aria-labelledby="flujo-title">
+        <title id="flujo-title">Flujo de decisión: validar plazo y monto, revisar superávit, revisar cuota, aprobar o rechazar y calcular el plazo adecuado</title>
+        <defs>
+          <marker id="flecha2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path class="tip" d="M0,0 L10,5 L0,10 z"/>
+          </marker>
+        </defs>
+        <rect class="bx" x="16" y="40" width="160" height="72" rx="8"/>
+        <text class="t-name" x="30" y="64">Simular crédito</text>
+        <text class="t-sub" x="30" y="84">monto &gt; 0</text>
+        <text class="t-sub" x="30" y="100">plazo ≥ plazo mínimo</text>
+
+        <path class="wire" d="M176,76 H226" marker-end="url(#flecha2)"/>
+        <rect class="core" x="228" y="40" width="190" height="72" rx="8"/>
+        <text class="t-name" x="242" y="64">¿Superávit suficiente?</text>
+        <text class="t-sub" x="242" y="84">ingresos − egresos</text>
+        <text class="t-sub" x="242" y="100">≥ 35 % de ingresos</text>
+
+        <path class="wire" d="M418,76 H468" marker-end="url(#flecha2)"/>
+        <text class="t-wire" x="432" y="68">sí</text>
+        <rect class="core" x="470" y="40" width="170" height="72" rx="8"/>
+        <text class="t-name" x="484" y="64">¿Cuota cabe?</text>
+        <text class="t-sub" x="484" y="84">cuota ≤ 35 %</text>
+        <text class="t-sub" x="484" y="100">de ingresos</text>
+
+        <path class="wire" d="M640,76 H690" marker-end="url(#flecha2)"/>
+        <text class="t-wire" x="654" y="68">sí</text>
+        <rect class="st-ok" x="692" y="40" width="152" height="72" rx="8"/>
+        <text class="t-name" x="706" y="64">Aprobado</text>
+        <text class="t-sub" x="706" y="84">amortización</text>
+        <text class="t-sub" x="706" y="100">genera comisiones</text>
+
+        <path class="wire" d="M323,112 V196" marker-end="url(#flecha2)"/>
+        <text class="t-wire" x="333" y="160">no</text>
+        <rect class="st-bad" x="218" y="198" width="210" height="72" rx="8"/>
+        <text class="t-name" x="232" y="222">Rechazado</text>
+        <text class="t-sub" x="232" y="242">"capacidad de pago"</text>
+        <text class="t-sub" x="232" y="258">sin comisiones</text>
+
+        <path class="wire" d="M555,112 V196" marker-end="url(#flecha2)"/>
+        <text class="t-wire" x="565" y="160">no</text>
+        <rect class="st-warn" x="460" y="198" width="384" height="96" rx="8"/>
+        <text class="t-name" x="474" y="222">Rechazado · la cuota supera el 35 %</text>
+        <text class="t-sub" x="474" y="242">plazo adecuado = máx(⌈−ln(1 − C·i / m) / ln(1+i)⌉, plazo mínimo)</text>
+        <text class="t-sub" x="474" y="260">si C·i ≥ m no existe plazo: hay que pedir menos monto</text>
+        <text class="t-sub" x="474" y="280">botón "Simular de nuevo a N meses"</text>
+        <path class="wire" d="M844,246 H852 V20 H96 V38" marker-end="url(#flecha2)"/>
+      </svg>
+    </div>
+    <p class="mono" style="color: var(--muted); font-size: 0.82rem;">C = monto · i = tasa mensual · m = cuota máxima (35 % de los ingresos)</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">Cálculo</span>
+      <h2>Tipos de crédito y cuota</h2>
+      <p>Cada tipo trae su tasa mensual, su plazo mínimo y los porcentajes de comisión. La cuota es fija y sale del sistema francés.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tipo</th><th class="num">Tasa mensual</th><th class="num">Plazo mínimo</th><th class="num">Comisión director</th><th class="num">Comisión asesor</th></tr></thead>
+        <tbody>
+          <tr><td>Vehículo</td><td class="num">2 %</td><td class="num">60 meses</td><td class="num">3 %</td><td class="num">2 %</td></tr>
+          <tr><td>Vivienda</td><td class="num">0,9 %</td><td class="num">180 meses</td><td class="num">4 %</td><td class="num">2,5 %</td></tr>
+          <tr><td>Libre inversión</td><td class="num">5 %</td><td class="num">36 meses</td><td class="num">2,5 %</td><td class="num">1,5 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="formula">R = A · i / (1 − (1 + i)<sup>−n</sup>)</div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Ejemplo verificado contra el CLI</h3>
+        <p>Libre inversión de $5.000.000 a 36 meses para un cliente con ingresos de $8.000.000 y egresos de $2.000.000 (datos de prueba).</p>
+        <dl class="kv">
+          <dt>Cuota</dt><dd>$302.172</dd>
+          <dt>Cuota máxima</dt><dd>$2.800.000</dd>
+          <dt>Intereses totales</dt><dd>$5.878.202</dd>
+          <dt>Total pagado</dt><dd>$10.878.202</dd>
+          <dt>Intereses = monto</dt><dd>mes 25</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Ejemplo de plazo adecuado</h3>
+        <p>Vehículo de $15.000.000 a 60 meses para un cliente con ingresos de $1.000.000 y egresos de $100.000.</p>
+        <dl class="kv">
+          <dt>Cuota a 60 meses</dt><dd>$431.519</dd>
+          <dt>Cuota máxima</dt><dd>$350.000</dd>
+          <dt>Decisión</dt><dd>rechazado por cuota</dd>
+          <dt>Plazo adecuado</dt><dd>99 meses</dd>
+          <dt>Cuota a 99 meses</dt><dd>$349.159 · aprobado</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="num">Mes</th><th class="num">Cuota</th><th class="num">Interés</th><th class="num">Capital</th><th class="num">Saldo</th><th class="num">Interés acumulado</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">5.000.000</td><td class="num"></td></tr>
+          <tr><td class="num">1</td><td class="num">302.172</td><td class="num">250.000</td><td class="num">52.172</td><td class="num">4.947.828</td><td class="num">250.000</td></tr>
+          <tr><td class="num">2</td><td class="num">302.172</td><td class="num">247.391</td><td class="num">54.781</td><td class="num">4.893.047</td><td class="num">497.391</td></tr>
+          <tr class="gap"><td colspan="6">…</td></tr>
+          <tr><td class="num">24</td><td class="num">302.172</td><td class="num">141.924</td><td class="num">160.248</td><td class="num">2.678.229</td><td class="num">4.930.364</td></tr>
+          <tr class="hit"><td class="num">25</td><td class="num">302.172</td><td class="num">133.911</td><td class="num">168.261</td><td class="num">2.509.968</td><td class="num">5.064.275</td></tr>
+          <tr class="gap"><td colspan="6">…</td></tr>
+          <tr class="final"><td class="num">36</td><td class="num">302.172</td><td class="num">14.389</td><td class="num">287.783</td><td class="num">0</td><td class="num">5.878.202</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">Nómina</span>
+      <h2>Liquidación y polimorfismo</h2>
+      <p><code>Empleado</code> es abstracta. Cada subclase responde <code>getPorcentajeComision(tipo)</code> con su propio porcentaje, así que el servicio de liquidación recorre a todos los empleados por igual. Un crédito solo genera comisión si fue aprobado y el empleado participó en él. La comisión se calcula sobre el monto solicitado.</p>
+    </div>
+    <div class="formula">salario total = (básico − retención) + Σ monto × porcentaje</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Empleado (datos de prueba)</th><th class="num">Básico</th><th class="num">Retención</th><th class="num">Comisión</th><th class="num">Salario total</th></tr></thead>
+        <tbody>
+          <tr><td>Asesora Ana Ruiz · 1,5 % de $5.000.000</td><td class="num">3.000.000</td><td class="num">100.000</td><td class="num">75.000</td><td class="num">2.975.000</td></tr>
+          <tr><td>Director Luis Paz · 2,5 % de $5.000.000</td><td class="num">6.000.000</td><td class="num">300.000</td><td class="num">125.000</td><td class="num">5.825.000</td></tr>
+          <tr><td>Asesor Jorge Medina · sin créditos</td><td class="num">2.800.000</td><td class="num">80.000</td><td class="num">0</td><td class="num">2.720.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">Persistencia</span>
+      <h2>Modelo de datos</h2>
+      <p>Hay cuatro tablas. El cargo del empleado decide si el DAO construye un <code>Asesor</code> o un <code>Director</code>. El crédito guarda la cuota, la decisión y los ingresos y egresos del cliente al momento de la solicitud. Al leerlo, el DAO lo vuelve a simular con esos ingresos y egresos guardados, así que editar después al cliente no cambia un crédito ya decidido ni las comisiones que generó.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tabla</th><th>Columnas principales</th><th>Relaciones y restricciones</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">empleado</td><td>cargo (ASESOR / DIRECTOR), cédula, nombre, apellido, salario, retención</td><td>cédula única; retención ≤ salario</td></tr>
+          <tr><td class="mono">cliente</td><td>cédula, nombre, apellido, ingresos, egresos, antigüedad, vinculación</td><td>asesor_id → empleado (ON DELETE SET NULL); cédula única</td></tr>
+          <tr><td class="mono">credito</td><td>fecha, tipo, monto, plazo, tasa, cuota, aprobado, ingresos_cliente, egresos_cliente</td><td>cliente_id → cliente (no se puede borrar un cliente con créditos); asesor_id, director_id → empleado</td></tr>
+          <tr><td class="mono">usuario</td><td>nombre_usuario, clave_hash, rol (ADMIN / ASESOR / DIRECTOR), empleado_id</td><td>nombre_usuario único; empleado_id → empleado, único (ON DELETE CASCADE); vacío solo para el administrador</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="uml">
+      <figure>
+        <figcaption><h3>Modelo entidad-relación</h3><p>Notación pata de gallo. Un empleado atiende de cero a muchos clientes (un cliente puede quedar sin asesor), participa como asesor o director en muchos créditos y tiene a lo sumo un usuario.</p></figcaption>
+        <div class="figure uml-img"><img src="diagramas/modelo_entidad_relacion.svg" alt="Modelo entidad-relación de la base creditos_bbb" style="min-width: 1000px;"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">Correcciones</span>
+      <h2>Errores del CLI resueltos en la web</h2>
+      <p>Las reglas son las mismas, pero el port corrigió estos defectos que tenía la versión de consola.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card antes"><h3>"Plazo necesario" en créditos aprobados</h3><p>Un <code>else</code> sin llaves imprimía el plazo necesario aunque el crédito se aprobara. Ahora solo aparece cuando el rechazo es por la cuota.</p></div>
+      <div class="card antes"><h3>Mes de "intereses = monto"</h3><p>El mensaje mostraba la cuota en lugar del número del mes. Ahora muestra el mes y lo resalta en la tabla.</p></div>
+      <div class="card antes"><h3>Plazo adecuado en NaN</h3><p>Si el interés del primer mes ya superaba la cuota máxima, el logaritmo daba NaN. Ahora se informa que ningún plazo sirve, y el resultado nunca baja del plazo mínimo.</p></div>
+      <div class="card antes"><h3>Entradas no numéricas</h3><p><code>Scanner</code> detenía el programa con texto en un campo numérico. Ahora cada campo se valida y el error se muestra en la misma pantalla.</p></div>
+      <div class="card antes"><h3>Compatibilidad con Java 8</h3><p><code>List.copyOf</code> es de Java 10. Se reemplazó para que compile en el JDK 8 de NetBeans con GlassFish 5.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">UML</span>
+      <h2>Diagramas actualizados</h2>
+      <p>Reemplazan a los diagramas de libranza del primer planteamiento. Describen este proyecto tal como está implementado: los mismos nombres de clases, métodos y rutas del código. Están en <code>docs/diagramas/</code> en SVG y PNG.</p>
+    </div>
+    <div class="uml">
+      <figure>
+        <figcaption><h3>Casos de uso</h3><p>Doce casos de uso con tres actores (administrador, asesor y director). Todos incluyen «Iniciar sesión»; la aprobación del crédito es automática.</p></figcaption>
+        <div class="figure uml-img"><img src="diagramas/casos_de_uso.svg" alt="Diagrama de casos de uso del simulador de créditos BBB" style="min-width: 900px;"></div>
+      </figure>
+      <figure>
+        <figcaption><h3>Clases</h3><p>Paquetes <code>negocio</code> y <code>servicios</code>: la herencia Persona → Empleado → Asesor / Director, el crédito y sus enumeraciones. El paquete de seguridad agrupa <code>Usuario</code>, <code>Rol</code>, <code>UsuarioDaoJDBC</code>, <code>ServContrasenas</code>, <code>UsuarioSesion</code> y las clases web del login.</p></figcaption>
+        <div class="figure uml-img"><img src="diagramas/clases.svg" alt="Diagrama de clases del dominio" style="min-width: 1000px;"></div>
+      </figure>
+      <figure>
+        <figcaption><h3>Secuencia · Simular crédito</h3><p>Desde el POST del formulario hasta que se guarda el crédito con su decisión.</p></figcaption>
+        <div class="figure uml-img"><img src="diagramas/secuencia_simular_credito.svg" alt="Diagrama de secuencia de simular crédito" style="min-width: 1000px;"></div>
+      </figure>
+      <figure>
+        <figcaption><h3>Secuencia · Ver detalle del crédito</h3><p>Reconstrucción del crédito, comisiones, liquidación y lo que pinta la JSP según la decisión.</p></figcaption>
+        <div class="figure uml-img"><img src="diagramas/secuencia_detalle_credito.svg" alt="Diagrama de secuencia de ver detalle del crédito" style="min-width: 1000px;"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">Puesta en marcha</span>
+      <h2>Cómo ejecutarlo</h2>
+    </div>
+    <ol class="steps">
+      <li><div><h3>Crear la base de datos</h3><p>Con MySQL o MariaDB activo (por ejemplo XAMPP en el puerto 3306), ejecutar los dos scripts en este orden. El segundo crea también los usuarios de prueba (sus contraseñas están en el comentario de <code>sql/datos_prueba.sql</code>).</p><pre>mysql -uroot &lt; sql/creditos_bbb.sql
+mysql -uroot &lt; sql/datos_prueba.sql</pre><p>Si la base se creó antes de la edición de clientes, ejecutar una sola vez <code>sql/migracion_01_ingresos_en_credito.sql</code>. Si se creó antes del inicio de sesión, ejecutar después <code>sql/migracion_02_usuarios.sql</code>: crea la tabla <code>usuario</code> y el administrador; a los empleados que ya existían el administrador les da usuario con "Asignar usuario" en Empleados.</p></div></li>
+      <li><div><h3>Revisar la conexión</h3><p>Por defecto se conecta como <code>root</code> sin contraseña a <code>localhost:3306/creditos_bbb</code>. Para cambiarlo se usan las variables <code>CREDITOS_DB_URL</code>, <code>CREDITOS_DB_USER</code> y <code>CREDITOS_DB_PASSWORD</code>.</p></div></li>
+      <li><div><h3>Compilar y desplegar</h3><p>Abrir la carpeta en NetBeans como proyecto Maven y ejecutarlo en GlassFish 5, o generar el WAR y copiarlo a <code>webapps/</code> de Tomcat 9.</p><pre>mvn package   # corre las 15 pruebas unitarias y genera target/creditosBBB-web.war</pre></div></li>
+      <li><div><h3>Abrir la aplicación</h3><p>Entrar a <code>http://localhost:8080/creditosBBB-web/</code>. Se abre la pantalla de inicio de sesión: entrar con uno de los usuarios de prueba.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">Código</span>
+      <h2>Estructura del proyecto</h2>
+    </div>
+<pre>creditosBBB-web/
+├─ pom.xml                      Java 8 · WAR · javaee-api 8 · DBCP2 · mysql-connector-j · JUnit 4
+├─ sql/                         creditos_bbb.sql (esquema) · datos_prueba.sql
+│                               migracion_01_ingresos_en_credito.sql · migracion_02_usuarios.sql
+│                               usuario_aplicacion.sql
+├─ distribucion/                lanzador para Windows (Iniciar-CreditosBBB.cmd / .ps1)
+├─ docs/arquitectura.html       este documento
+├─ docs/diagramas/              casos de uso, clases y secuencia (SVG + PNG)
+└─ src/
+   ├─ main/java/
+   │  ├─ negocio/               Persona, Empleado, Asesor, Director, Cliente, Credito,
+   │  │                         tipoCredito, Vinculacion, FilaAmortizacion
+   │  ├─ servicios/             ServLiquidacionSalario, ServContrasenas
+   │  ├─ datos/                 Conexion, DatosException, EmpleadoDaoJDBC, ClienteDaoJDBC, CreditoDaoJDBC,
+   │  │                         UsuarioDaoJDBC, Usuario, Rol
+   │  └─ web/                   ServletInicio, ServletEmpleado, ServletCliente, ServletCredito,
+   │                            ServletLiquidacion, ServletLogin, Peticiones, Acceso, UsuarioSesion,
+   │                            FiltroCodificacion, FiltroAutenticacion
+   ├─ main/webapp/WEB-INF/      web.xml · glassfish-web.xml · paginas/*.jsp
+   ├─ test/java/negocio/        CreditoTest (9) · LiquidacionTest (3)
+   ├─ test/java/servicios/      ServContrasenasTest (3)
+   └─ test/java/datos/          ClienteDaoIntegracionTest · UsuarioDaoIntegracionTest (MySQL real)</pre>
+  </section>
+
+  <footer>Créditos BBB · Programación IV · Tercer corte · Las cifras de los ejemplos salen de las pruebas JUnit y de la aplicación desplegada.</footer>
+</div>

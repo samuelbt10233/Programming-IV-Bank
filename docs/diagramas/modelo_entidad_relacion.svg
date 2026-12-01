@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="980" viewBox="0 0 1690 980" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="36" font-size="20" font-weight="bold">Modelo entidad-relación · creditos_bbb</text>
+<path d="M740,114.0 L810,114.0 L810,370.0 L880,370.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<line x1="749" y1="123.0" x2="749" y2="105.0" stroke="#222" stroke-width="1.8"/>
+<circle cx="764" cy="114.0" r="7" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<line x1="864" y1="370.0" x2="880" y2="380.0" stroke="#222" stroke-width="1.8"/>
+<line x1="864" y1="370.0" x2="880" y2="370.0" stroke="#222" stroke-width="1.8"/>
+<line x1="864" y1="370.0" x2="880" y2="360.0" stroke="#222" stroke-width="1.8"/>
+<circle cx="855" cy="370.0" r="7" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="822" y="242.0" font-size="14" font-style="italic" text-anchor="start" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5">atiende</text>
+<path d="M1560,114.0 L1600,114.0 L1600,578.0 L1560,578.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<line x1="1569" y1="123.0" x2="1569" y2="105.0" stroke="#222" stroke-width="1.8"/>
+<line x1="1575" y1="123.0" x2="1575" y2="105.0" stroke="#222" stroke-width="1.8"/>
+<line x1="1576" y1="578.0" x2="1560" y2="568.0" stroke="#222" stroke-width="1.8"/>
+<line x1="1576" y1="578.0" x2="1560" y2="578.0" stroke="#222" stroke-width="1.8"/>
+<line x1="1576" y1="578.0" x2="1560" y2="588.0" stroke="#222" stroke-width="1.8"/>
+<circle cx="1585" cy="578.0" r="7" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="1610" y="406.0" font-size="14" font-style="italic" text-anchor="start" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5">solicita</text>
+<path d="M650,322 L650,610.0 L880,610.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<line x1="641" y1="331" x2="659" y2="331" stroke="#222" stroke-width="1.8"/>
+<line x1="641" y1="337" x2="659" y2="337" stroke="#222" stroke-width="1.8"/>
+<line x1="864" y1="610.0" x2="880" y2="620.0" stroke="#222" stroke-width="1.8"/>
+<line x1="864" y1="610.0" x2="880" y2="610.0" stroke="#222" stroke-width="1.8"/>
+<line x1="864" y1="610.0" x2="880" y2="600.0" stroke="#222" stroke-width="1.8"/>
+<circle cx="855" cy="610.0" r="7" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="790" y="602.0" font-size="14" font-style="italic" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5">asesor</text>
+<path d="M700,322 L700,642.0 L880,642.0" fill="none" stroke="#222" stroke-width="1.8"/>
+<line x1="691" y1="331" x2="709" y2="331" stroke="#222" stroke-width="1.8"/>
+<line x1="691" y1="337" x2="709" y2="337" stroke="#222" stroke-width="1.8"/>
+<line x1="864" y1="642.0" x2="880" y2="652.0" stroke="#222" stroke-width="1.8"/>
+<line x1="864" y1="642.0" x2="880" y2="642.0" stroke="#222" stroke-width="1.8"/>
+<line x1="864" y1="642.0" x2="880" y2="632.0" stroke="#222" stroke-width="1.8"/>
+<circle cx="855" cy="642.0" r="7" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="790" y="634.0" font-size="14" font-style="italic" text-anchor="middle" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5">director</text>
+<path d="M200,322 L200,460" fill="none" stroke="#222" stroke-width="1.8"/>
+<line x1="191" y1="331" x2="209" y2="331" stroke="#222" stroke-width="1.8"/>
+<circle cx="200" cy="346" r="7" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<line x1="209" y1="451" x2="191" y2="451" stroke="#222" stroke-width="1.8"/>
+<circle cx="200" cy="436" r="7" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="212" y="396.0" font-size="14" font-style="italic" text-anchor="start" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5">inicia sesión como</text>
+<rect x="40" y="60" width="700" height="262" rx="6" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<path d="M40,98 V66 Q40,60 46,60 H734 Q740,60 740,66 V98 Z" fill="#f5f5f5" stroke="#333" stroke-width="1.6"/>
+<text x="390.0" y="85" font-size="17" font-weight="bold" text-anchor="middle">empleado</text>
+<line x1="98" y1="98" x2="98" y2="322" stroke="#999" stroke-width="1"/>
+<line x1="258" y1="98" x2="258" y2="322" stroke="#999" stroke-width="1"/>
+<text x="69.0" y="119" font-size="13" text-anchor="middle" fill="#555">PK</text>
+<text x="108" y="119" font-size="15" font-weight="bold">id</text>
+<text x="268" y="119" font-size="15" fill="#333">INT UNSIGNED NOT NULL AUTO_INCREMENT</text>
+<line x1="40" y1="130" x2="740" y2="130" stroke="#e0e0e0" stroke-width="1"/>
+<text x="69.0" y="151" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="108" y="151" font-size="15">cargo</text>
+<text x="268" y="151" font-size="15" fill="#333">ENUM('ASESOR','DIRECTOR') NOT NULL</text>
+<line x1="40" y1="162" x2="740" y2="162" stroke="#e0e0e0" stroke-width="1"/>
+<text x="69.0" y="183" font-size="13" text-anchor="middle" fill="#555">UK</text>
+<text x="108" y="183" font-size="15">cedula</text>
+<text x="268" y="183" font-size="15" fill="#333">BIGINT UNSIGNED NOT NULL</text>
+<line x1="40" y1="194" x2="740" y2="194" stroke="#e0e0e0" stroke-width="1"/>
+<text x="69.0" y="215" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="108" y="215" font-size="15">nombre</text>
+<text x="268" y="215" font-size="15" fill="#333">VARCHAR(80) NOT NULL</text>
+<line x1="40" y1="226" x2="740" y2="226" stroke="#e0e0e0" stroke-width="1"/>
+<text x="69.0" y="247" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="108" y="247" font-size="15">apellido</text>
+<text x="268" y="247" font-size="15" fill="#333">VARCHAR(80) NOT NULL</text>
+<line x1="40" y1="258" x2="740" y2="258" stroke="#e0e0e0" stroke-width="1"/>
+<text x="69.0" y="279" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="108" y="279" font-size="15">salario</text>
+<text x="268" y="279" font-size="15" fill="#333">DECIMAL(15,2) NOT NULL</text>
+<line x1="40" y1="290" x2="740" y2="290" stroke="#e0e0e0" stroke-width="1"/>
+<text x="69.0" y="311" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="108" y="311" font-size="15">retencion</text>
+<text x="268" y="311" font-size="15" fill="#333">DECIMAL(15,2) NOT NULL DEFAULT 0</text>
+<rect x="40" y="60" width="700" height="262" rx="6" fill="none" stroke="#333" stroke-width="1.6"/>
+<rect x="880" y="60" width="680" height="326" rx="6" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<path d="M880,98 V66 Q880,60 886,60 H1554 Q1560,60 1560,66 V98 Z" fill="#f5f5f5" stroke="#333" stroke-width="1.6"/>
+<text x="1220.0" y="85" font-size="17" font-weight="bold" text-anchor="middle">cliente</text>
+<line x1="938" y1="98" x2="938" y2="386" stroke="#999" stroke-width="1"/>
+<line x1="1098" y1="98" x2="1098" y2="386" stroke="#999" stroke-width="1"/>
+<text x="909.0" y="119" font-size="13" text-anchor="middle" fill="#555">PK</text>
+<text x="948" y="119" font-size="15" font-weight="bold">id</text>
+<text x="1108" y="119" font-size="15" fill="#333">INT UNSIGNED NOT NULL AUTO_INCREMENT</text>
+<line x1="880" y1="130" x2="1560" y2="130" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="151" font-size="13" text-anchor="middle" fill="#555">UK</text>
+<text x="948" y="151" font-size="15">cedula</text>
+<text x="1108" y="151" font-size="15" fill="#333">BIGINT UNSIGNED NOT NULL</text>
+<line x1="880" y1="162" x2="1560" y2="162" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="183" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="183" font-size="15">nombre</text>
+<text x="1108" y="183" font-size="15" fill="#333">VARCHAR(80) NOT NULL</text>
+<line x1="880" y1="194" x2="1560" y2="194" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="215" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="215" font-size="15">apellido</text>
+<text x="1108" y="215" font-size="15" fill="#333">VARCHAR(80) NOT NULL</text>
+<line x1="880" y1="226" x2="1560" y2="226" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="247" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="247" font-size="15">ingresos</text>
+<text x="1108" y="247" font-size="15" fill="#333">DECIMAL(15,2) NOT NULL</text>
+<line x1="880" y1="258" x2="1560" y2="258" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="279" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="279" font-size="15">egresos</text>
+<text x="1108" y="279" font-size="15" fill="#333">DECIMAL(15,2) NOT NULL</text>
+<line x1="880" y1="290" x2="1560" y2="290" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="311" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="311" font-size="15">antiguedad</text>
+<text x="1108" y="311" font-size="15" fill="#333">INT UNSIGNED NOT NULL DEFAULT 0</text>
+<line x1="880" y1="322" x2="1560" y2="322" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="343" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="343" font-size="15">vinculacion</text>
+<text x="1108" y="343" font-size="15" fill="#333">ENUM('EMPLEADO','INDEPENDIENTE','PENSIONADO')</text>
+<line x1="880" y1="354" x2="1560" y2="354" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="375" font-size="13" text-anchor="middle" fill="#555">FK</text>
+<text x="948" y="375" font-size="15">asesor_id</text>
+<text x="1108" y="375" font-size="15" fill="#333">INT UNSIGNED NULL</text>
+<rect x="880" y="60" width="680" height="326" rx="6" fill="none" stroke="#333" stroke-width="1.6"/>
+<rect x="880" y="460" width="680" height="454" rx="6" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<path d="M880,498 V466 Q880,460 886,460 H1554 Q1560,460 1560,466 V498 Z" fill="#f5f5f5" stroke="#333" stroke-width="1.6"/>
+<text x="1220.0" y="485" font-size="17" font-weight="bold" text-anchor="middle">credito</text>
+<line x1="938" y1="498" x2="938" y2="914" stroke="#999" stroke-width="1"/>
+<line x1="1098" y1="498" x2="1098" y2="914" stroke="#999" stroke-width="1"/>
+<text x="909.0" y="519" font-size="13" text-anchor="middle" fill="#555">PK</text>
+<text x="948" y="519" font-size="15" font-weight="bold">id</text>
+<text x="1108" y="519" font-size="15" fill="#333">INT UNSIGNED NOT NULL AUTO_INCREMENT</text>
+<line x1="880" y1="530" x2="1560" y2="530" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="551" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="551" font-size="15">fecha</text>
+<text x="1108" y="551" font-size="15" fill="#333">DATETIME NOT NULL</text>
+<line x1="880" y1="562" x2="1560" y2="562" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="583" font-size="13" text-anchor="middle" fill="#555">FK</text>
+<text x="948" y="583" font-size="15">cliente_id</text>
+<text x="1108" y="583" font-size="15" fill="#333">INT UNSIGNED NOT NULL</text>
+<line x1="880" y1="594" x2="1560" y2="594" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="615" font-size="13" text-anchor="middle" fill="#555">FK</text>
+<text x="948" y="615" font-size="15">asesor_id</text>
+<text x="1108" y="615" font-size="15" fill="#333">INT UNSIGNED NOT NULL</text>
+<line x1="880" y1="626" x2="1560" y2="626" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="647" font-size="13" text-anchor="middle" fill="#555">FK</text>
+<text x="948" y="647" font-size="15">director_id</text>
+<text x="1108" y="647" font-size="15" fill="#333">INT UNSIGNED NOT NULL</text>
+<line x1="880" y1="658" x2="1560" y2="658" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="679" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="679" font-size="15">tipo</text>
+<text x="1108" y="679" font-size="15" fill="#333">ENUM('VEHICULO','VIVIENDA','LIBREINVERSION')</text>
+<line x1="880" y1="690" x2="1560" y2="690" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="711" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="711" font-size="15">monto</text>
+<text x="1108" y="711" font-size="15" fill="#333">DECIMAL(15,2) NOT NULL</text>
+<line x1="880" y1="722" x2="1560" y2="722" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="743" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="743" font-size="15">plazo</text>
+<text x="1108" y="743" font-size="15" fill="#333">INT UNSIGNED NOT NULL</text>
+<line x1="880" y1="754" x2="1560" y2="754" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="775" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="775" font-size="15">tasa</text>
+<text x="1108" y="775" font-size="15" fill="#333">DECIMAL(8,6) NOT NULL</text>
+<line x1="880" y1="786" x2="1560" y2="786" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="807" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="807" font-size="15">cuota</text>
+<text x="1108" y="807" font-size="15" fill="#333">DECIMAL(15,2) NOT NULL</text>
+<line x1="880" y1="818" x2="1560" y2="818" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="839" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="839" font-size="15">aprobado</text>
+<text x="1108" y="839" font-size="15" fill="#333">TINYINT(1) NOT NULL</text>
+<rect x="881" y="850" width="678" height="32" fill="#d5e8d4"/>
+<line x1="880" y1="850" x2="1560" y2="850" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="871" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="871" font-size="15">ingresos_cliente</text>
+<text x="1108" y="871" font-size="15" fill="#333">DECIMAL(15,2) NOT NULL</text>
+<rect x="881" y="882" width="678" height="32" fill="#d5e8d4"/>
+<line x1="880" y1="882" x2="1560" y2="882" stroke="#e0e0e0" stroke-width="1"/>
+<text x="909.0" y="903" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="948" y="903" font-size="15">egresos_cliente</text>
+<text x="1108" y="903" font-size="15" fill="#333">DECIMAL(15,2) NOT NULL</text>
+<rect x="880" y="460" width="680" height="454" rx="6" fill="none" stroke="#333" stroke-width="1.6"/>
+<rect x="40" y="460" width="585" height="198" rx="6" fill="#fff" stroke="#6c8ebf" stroke-width="1.6"/>
+<path d="M40,498 V466 Q40,460 46,460 H619 Q625,460 625,466 V498 Z" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.6"/>
+<text x="332.5" y="485" font-size="17" font-weight="bold" text-anchor="middle">usuario</text>
+<line x1="98" y1="498" x2="98" y2="658" stroke="#999" stroke-width="1"/>
+<line x1="258" y1="498" x2="258" y2="658" stroke="#999" stroke-width="1"/>
+<text x="69.0" y="519" font-size="13" text-anchor="middle" fill="#555">PK</text>
+<text x="108" y="519" font-size="15" font-weight="bold">id</text>
+<text x="268" y="519" font-size="15" fill="#333">INT UNSIGNED NOT NULL AUTO_INCREMENT</text>
+<line x1="40" y1="530" x2="625" y2="530" stroke="#e0e0e0" stroke-width="1"/>
+<text x="69.0" y="551" font-size="13" text-anchor="middle" fill="#555">UK</text>
+<text x="108" y="551" font-size="15">nombre_usuario</text>
+<text x="268" y="551" font-size="15" fill="#333">VARCHAR(40) NOT NULL</text>
+<line x1="40" y1="562" x2="625" y2="562" stroke="#e0e0e0" stroke-width="1"/>
+<text x="69.0" y="583" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="108" y="583" font-size="15">clave_hash</text>
+<text x="268" y="583" font-size="15" fill="#333">VARCHAR(200) NOT NULL</text>
+<line x1="40" y1="594" x2="625" y2="594" stroke="#e0e0e0" stroke-width="1"/>
+<text x="69.0" y="615" font-size="13" text-anchor="middle" fill="#555"></text>
+<text x="108" y="615" font-size="15">rol</text>
+<text x="268" y="615" font-size="15" fill="#333">ENUM('ADMIN','ASESOR','DIRECTOR')</text>
+<line x1="40" y1="626" x2="625" y2="626" stroke="#e0e0e0" stroke-width="1"/>
+<text x="69.0" y="647" font-size="13" text-anchor="middle" fill="#555">FK, UK</text>
+<text x="108" y="647" font-size="15">empleado_id</text>
+<text x="268" y="647" font-size="15" fill="#333">INT UNSIGNED NULL</text>
+<rect x="40" y="460" width="585" height="198" rx="6" fill="none" stroke="#6c8ebf" stroke-width="1.6"/>
+<rect x="40" y="690" width="22" height="16" fill="#dae8fc" stroke="#6c8ebf"/>
+<text x="70" y="703" font-size="14">tabla nueva (login por rol)</text>
+<rect x="290" y="690" width="22" height="16" fill="#d5e8d4"/>
+<text x="320" y="703" font-size="14">columnas nuevas (datos del cliente al solicitar)</text>
+<text x="40" y="732" font-size="14" fill="#333">PK clave primaria · FK clave foránea · UK única.  Notación pata de gallo: ‖ uno, ○| cero o uno, ○&lt; cero o muchos.</text>
+<text x="40" y="756" font-size="14" fill="#333">El administrador es el único usuario sin empleado (empleado_id NULL).</text>
+</svg>

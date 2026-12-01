@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1180" viewBox="0 0 1520 1180" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif">
+<defs>
+  <marker id="abierta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#333" stroke-width="1.3"/></marker>
+  <marker id="llena" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M0,1 L11,6 L0,11 z" fill="#333"/></marker>
+  <marker id="herencia" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L15,8 L1,15 z" fill="#ffffff" stroke="#333" stroke-width="1.2"/></marker>
+  <marker id="rombo" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="18" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <path d="M1,6 L9,1 L17,6 L9,11 z" fill="#333"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="250.0" y="10.0" width="1255.0" height="1155.0" rx="0" fill="#ffffff" stroke="#000" stroke-width="1.2" />
+<path d="M250.0,50.0 L1505.0,50.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="877.0" y="37.0" font-size="16" text-anchor="middle" font-weight="bold" font-style="normal" fill="#000">Simulador de créditos BBB – versión web</text>
+<ellipse cx="500" cy="140" rx="165" ry="36" fill="#fff2cc" stroke="#d6b656" stroke-width="1.3"/>
+<text x="500.0" y="132.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU1</text>
+<text x="500.0" y="154.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Gestionar empleados</text>
+<ellipse cx="500" cy="300" rx="165" ry="36" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/>
+<text x="500.0" y="292.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU10</text>
+<text x="500.0" y="314.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Liquidar salarios</text>
+<ellipse cx="500" cy="480" rx="165" ry="36" fill="#fff2cc" stroke="#d6b656" stroke-width="1.3"/>
+<text x="500.0" y="472.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU2</text>
+<text x="500.0" y="494.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Gestionar clientes (CRUD)</text>
+<ellipse cx="500" cy="680" rx="165" ry="36" fill="#fff2cc" stroke="#d6b656" stroke-width="1.3"/>
+<text x="500.0" y="672.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU3</text>
+<text x="500.0" y="694.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Simular crédito</text>
+<ellipse cx="500" cy="960" rx="165" ry="36" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/>
+<text x="500.0" y="952.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU8</text>
+<text x="500.0" y="974.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Consultar créditos</text>
+<ellipse cx="900" cy="140" rx="165" ry="36" fill="#d5e8d4" stroke="#82b366" stroke-width="1.3"/>
+<text x="900.0" y="132.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU12</text>
+<text x="900.0" y="154.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Iniciar sesión</text>
+<ellipse cx="900" cy="300" rx="165" ry="36" fill="#d5e8d4" stroke="#82b366" stroke-width="1.3"/>
+<text x="900.0" y="292.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU11</text>
+<text x="900.0" y="314.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Calcular comisiones</text>
+<ellipse cx="900" cy="580" rx="165" ry="36" fill="#d5e8d4" stroke="#82b366" stroke-width="1.3"/>
+<text x="900.0" y="572.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU4</text>
+<text x="900.0" y="594.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Validar tipo, monto y plazo</text>
+<ellipse cx="900" cy="780" rx="165" ry="36" fill="#d5e8d4" stroke="#82b366" stroke-width="1.3"/>
+<text x="900.0" y="772.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU5</text>
+<text x="900.0" y="794.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Evaluar capacidad de pago</text>
+<ellipse cx="900" cy="1080" rx="165" ry="36" fill="#d5e8d4" stroke="#82b366" stroke-width="1.3"/>
+<text x="900.0" y="1072.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU9</text>
+<text x="900.0" y="1094.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Ver detalle del crédito</text>
+<ellipse cx="1300" cy="660" rx="165" ry="36" fill="#d5e8d4" stroke="#82b366" stroke-width="1.3"/>
+<text x="1300.0" y="652.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU6</text>
+<text x="1300.0" y="674.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Generar tabla de amortización</text>
+<ellipse cx="1300" cy="920" rx="165" ry="36" fill="#d5e8d4" stroke="#82b366" stroke-width="1.3"/>
+<text x="1300.0" y="912.0" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#555">CU7</text>
+<text x="1300.0" y="934.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Calcular plazo adecuado</text>
+<circle cx="105" cy="150" r="15" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<path d="M105.0,165.0 L105.0,210.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M75.0,180.0 L135.0,180.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M77.0,250.0 L105.0,210.0 L133.0,250.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="105.0" y="272.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Administrador</text>
+<circle cx="105" cy="390" r="15" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<path d="M105.0,405.0 L105.0,450.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M75.0,420.0 L135.0,420.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M77.0,490.0 L105.0,450.0 L133.0,490.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="105.0" y="512.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Director</text>
+<circle cx="105" cy="640" r="15" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<path d="M105.0,655.0 L105.0,700.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M75.0,670.0 L135.0,670.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<path d="M77.0,740.0 L105.0,700.0 L133.0,740.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<text x="105.0" y="762.0" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">Asesor</text>
+<path d="M137.0,190.0 L336.5,144.9" fill="none" stroke="#333" stroke-width="1.2"/>
+<path d="M137.0,430.0 L456.5,174.7" fill="none" stroke="#333" stroke-width="1.2"/>
+<path d="M137.0,430.0 L414.2,330.7" fill="none" stroke="#333" stroke-width="1.2"/>
+<path d="M137.0,680.0 L355.5,497.4" fill="none" stroke="#333" stroke-width="1.2"/>
+<path d="M137.0,680.0 L335.0,680.0" fill="none" stroke="#333" stroke-width="1.2"/>
+<path d="M137.0,680.0 L369.4,938.0" fill="none" stroke="#333" stroke-width="1.2"/>
+<path d="M137.0,680.0 L386.0,326.0" fill="none" stroke="#333" stroke-width="1.2"/>
+<path d="M665.0,140.0 L735.0,140.0" fill="none" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="666.8" y="132.0" width="66.5" height="17" fill="#ffffff"/>
+<text x="700.0" y="144.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">«include»</text>
+<path d="M715,192 H1024 L1040,208 V244 H715 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.1"/>
+<path d="M1024.0,192.0 L1024.0,208.0 L1040.0,208.0" fill="none" stroke="#666666" stroke-width="1.1"/>
+<text x="727.0" y="214.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">Los tres roles inician sesión. Los demás</text>
+<text x="727.0" y="232.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">casos de uso la incluyen (flechas omitidas).</text>
+<path d="M880.0,192.0 L880.0,176.0" fill="none" stroke="#666666" stroke-width="1.2" stroke-dasharray="6 4"/>
+<path d="M1100,110 H1469 L1485,126 V180 H1100 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.1"/>
+<path d="M1469.0,110.0 L1469.0,126.0 L1485.0,126.0" fill="none" stroke="#666666" stroke-width="1.1"/>
+<text x="1112.0" y="132.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">CU1: el administrador registra al empleado y</text>
+<text x="1112.0" y="150.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">crea su usuario y contraseña; el director solo</text>
+<text x="1112.0" y="168.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">consulta la lista de empleados.</text>
+<path d="M665.0,300.0 L735.0,300.0" fill="none" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="666.8" y="292.0" width="66.5" height="17" fill="#ffffff"/>
+<text x="700.0" y="304.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">«include»</text>
+<path d="M660.1,671.3 L739.9,588.7" fill="none" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="666.8" y="622.0" width="66.5" height="17" fill="#ffffff"/>
+<text x="700.0" y="634.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">«include»</text>
+<path d="M660.1,688.7 L739.9,771.3" fill="none" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="666.8" y="722.0" width="66.5" height="17" fill="#ffffff"/>
+<text x="700.0" y="734.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">«include»</text>
+<path d="M1142.0,670.3 L1058.0,769.7" fill="none" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="1070.1" y="712.0" width="59.8" height="17" fill="#ffffff"/>
+<text x="1100.0" y="724.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">«extend»</text>
+<rect x="1066.2" y="729.0" width="67.6" height="16" fill="#ffffff"/>
+<text x="1100.0" y="740.0" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555">[aprobado]</text>
+<path d="M1144.3,908.1 L1055.7,791.9" fill="none" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="1070.1" y="842.0" width="59.8" height="17" fill="#ffffff"/>
+<text x="1100.0" y="854.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">«extend»</text>
+<rect x="1053.9" y="859.0" width="92.2" height="16" fill="#ffffff"/>
+<text x="1100.0" y="870.0" font-size="11" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555">[cuota &gt; 35 %]</text>
+<path d="M742.0,1069.7 L658.0,970.3" fill="none" stroke="#333" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<rect x="670.1" y="1012.0" width="59.8" height="17" fill="#ffffff"/>
+<text x="700.0" y="1024.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000">«extend»</text>
+<path d="M1100,262 H1469 L1485,278 V314 H1100 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.1"/>
+<path d="M1469.0,262.0 L1469.0,278.0 L1485.0,278.0" fill="none" stroke="#666666" stroke-width="1.1"/>
+<text x="1112.0" y="286.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">Solo los créditos aprobados generan comisión</text>
+<text x="1112.0" y="304.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">para el asesor y el director que participaron.</text>
+<path d="M1100.0,290.0 L1066.0,296.0" fill="none" stroke="#666666" stroke-width="1.2" stroke-dasharray="6 4"/>
+<path d="M1100,450 H1469 L1485,466 V538 H1100 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.1"/>
+<path d="M1469.0,450.0 L1469.0,466.0 L1485.0,466.0" fill="none" stroke="#666666" stroke-width="1.1"/>
+<text x="1112.0" y="474.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">Tipos de crédito (tasa m.v. · plazo mín. · comisión dir./ase.):</text>
+<text x="1112.0" y="492.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">Vehículo: 2 % · 60 meses · 3 % / 2 %</text>
+<text x="1112.0" y="510.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">Vivienda: 0,9 % · 180 meses · 4 % / 2,5 %</text>
+<text x="1112.0" y="528.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">Libre inversión: 5 % · 36 meses · 2,5 % / 1,5 %</text>
+<path d="M1100.0,520.0 L1058.0,566.0" fill="none" stroke="#666666" stroke-width="1.2" stroke-dasharray="6 4"/>
+<path d="M715,852 H1024 L1040,868 V922 H715 Z" fill="#f5f5f5" stroke="#666666" stroke-width="1.1"/>
+<path d="M1024.0,852.0 L1024.0,868.0 L1040.0,868.0" fill="none" stroke="#666666" stroke-width="1.1"/>
+<text x="727.0" y="876.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">Aprobación automática, sin intervención manual:</text>
+<text x="727.0" y="894.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">1. ingresos − egresos ≥ 35 % de los ingresos</text>
+<text x="727.0" y="912.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#000">2. cuota ≤ 35 % de los ingresos</text>
+<path d="M880.0,852.0 L880.0,816.0" fill="none" stroke="#666666" stroke-width="1.2" stroke-dasharray="6 4"/>
+</svg>
