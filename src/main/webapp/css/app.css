@@ -98,7 +98,7 @@ a:hover { color: var(--acento-oscuro); }
 .btn-salir { background: none; border: 0; padding: 0; color: var(--acento); font-weight: 500; font-size: .875rem; cursor: pointer; }
 .btn-salir:hover { color: var(--acento-oscuro); text-decoration: underline; }
 
-.contenido { flex: 1; padding: 28px 32px; max-width: 1400px; width: 100%; }
+.contenido { flex: 1; padding: 28px 32px; max-width: 1600px; width: 100%; }
 .titulo-pagina { font-size: 1.6rem; margin-bottom: 4px; }
 .subtitulo-pagina { color: var(--suave); margin-bottom: 20px; }
 .pie { padding: 14px 32px; font-size: .78rem; color: var(--suave); }
