@@ -42,8 +42,14 @@ public class ServletInicio extends HttpServlet {
             request.setAttribute("sinUsuario", empleados.stream()
                     .filter(e -> !usuarios.containsKey(e.getId())).collect(Collectors.toList()));
         } else {
-            int empleadoId = usuario.getEmpleadoId();
-            Empleado empleado = new EmpleadoDaoJDBC().encontrar(empleadoId);
+            Empleado empleado = usuario.getEmpleadoId() == null ? null : new EmpleadoDaoJDBC().encontrar(usuario.getEmpleadoId());
+            if (empleado == null) {
+                // El usuario ya no tiene empleado (p. ej., se borro en la base): se cierra la sesion
+                request.getSession().invalidate();
+                Peticiones.redirigir(request, response, "/login");
+                return;
+            }
+            int empleadoId = empleado.getId();
             List<Credito> creditos = usuario.getRol() == Rol.ASESOR
                     ? creditoDao.listarPorAsesor(empleadoId)
                     : resumen.participados(empleado, creditoDao.listar());

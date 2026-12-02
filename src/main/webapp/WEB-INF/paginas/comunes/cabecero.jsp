@@ -20,7 +20,7 @@
                 <div class="container-fluid px-md-4">
                     <a class="navbar-brand" href="${pageContext.request.contextPath}/inicio"><i class="fas fa-university"></i> Créditos BBB</a>
                     <c:if test="${not empty sessionScope.usuario}">
-                        <ul class="navbar-nav flex-row flex-wrap">
+                        <ul class="navbar-nav flex-row flex-wrap flex-lg-nowrap">
                             <c:if test="${sessionScope.usuario.rol != 'ASESOR'}">
                                 <li class="nav-item mr-3"><a class="nav-link ${ruta == '/empleados' ? 'active' : ''}" href="${pageContext.request.contextPath}/empleados">Empleados</a></li>
                             </c:if>
@@ -32,9 +32,9 @@
                             </c:if>
                         </ul>
                         <form class="form-inline ml-md-auto" action="${pageContext.request.contextPath}/logout" method="post">
-                            <span class="navbar-text text-white mr-2"><c:out value="${sessionScope.usuario.nombreCompleto != null ? sessionScope.usuario.nombreCompleto : sessionScope.usuario.nombreUsuario}"/></span>
+                            <span class="navbar-text text-white mr-2 d-none d-xl-inline"><c:out value="${sessionScope.usuario.nombreCompleto != null ? sessionScope.usuario.nombreCompleto : sessionScope.usuario.nombreUsuario}"/></span>
                             <span class="badge badge-light mr-3"><c:out value="${sessionScope.usuario.rol}"/></span>
-                            <button type="submit" class="btn btn-sm btn-outline-light">Cerrar sesión</button>
+                            <button type="submit" class="btn btn-sm btn-outline-light text-nowrap">Cerrar sesión</button>
                         </form>
                     </c:if>
                 </div>

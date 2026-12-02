@@ -81,7 +81,8 @@
                 <ul class="mb-0">
                     <li>Si se aprueba: cuota, tabla de amortización, interés total, total pagado y el mes en que los
                         intereses igualan el monto.</li>
-                    <li>Si se rechaza por la cuota: el plazo que la haría aceptable y un botón para volver a simular.</li>
+                    <li>Si se rechaza por la cuota: el plazo que la haría aceptable y un botón para volver a simular. Si ningún
+                        plazo logra una cuota aceptable, el sistema lo indica y hay que solicitar un monto menor.</li>
                     <li>Las comisiones del asesor y del director por ese crédito. Cada empleado ve solo su propio salario;
                         el administrador ve ambos.</li>
                 </ul>
