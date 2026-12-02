@@ -61,7 +61,7 @@
     <c:if test="${esAdmin}">
     <div class="col-xl-4">
         <div class="card">
-            <div class="card-header bg-info text-white"><h5 class="mb-0">Registrar empleado</h5></div>
+            <div class="card-header"><h5 class="mb-0">Registrar empleado</h5></div>
             <div class="card-body">
                 <form action="${pageContext.request.contextPath}/empleados" method="POST">
                     <div class="form-group">

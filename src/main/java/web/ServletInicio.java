@@ -2,7 +2,10 @@ package web;
 
 import datos.*;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 import javax.servlet.ServletException;
@@ -20,6 +23,7 @@ import servicios.ServResumen;
 public class ServletInicio extends HttpServlet {
 
     private static final int RECIENTES = 5;
+    private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("EEEE d 'de' MMMM 'de' yyyy", new Locale("es", "CO"));
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -63,6 +67,8 @@ public class ServletInicio extends HttpServlet {
             request.setAttribute("misComisiones", liquidacion.liquidar(empleado, creditos).getTotalComisiones());
             request.setAttribute("recientes", resumen.recientes(creditos, RECIENTES));
         }
+        String hoy = LocalDate.now().format(FECHA);
+        request.setAttribute("hoy", Character.toUpperCase(hoy.charAt(0)) + hoy.substring(1));
         request.getRequestDispatcher("/WEB-INF/paginas/inicio.jsp").forward(request, response);
     }
 }

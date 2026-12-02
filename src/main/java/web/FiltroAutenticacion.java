@@ -19,6 +19,11 @@ public class FiltroAutenticacion implements Filter {
             throws IOException, ServletException {
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse resp = (HttpServletResponse) response;
+        // La hoja de estilos es publica: la necesita la pagina de login
+        if (req.getServletPath().startsWith("/css/")) {
+            chain.doFilter(request, response);
+            return;
+        }
         resp.setHeader("Cache-Control", "no-store");
         HttpSession sesion = req.getSession(false);
         boolean autenticado = sesion != null && sesion.getAttribute(Acceso.ATRIBUTO) != null;

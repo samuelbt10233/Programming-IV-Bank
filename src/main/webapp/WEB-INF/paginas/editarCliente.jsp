@@ -7,7 +7,7 @@
 <div class="row justify-content-center">
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header bg-info text-white"><h5 class="mb-0">Actualizar datos del cliente</h5></div>
+            <div class="card-header"><h5 class="mb-0">Actualizar datos del cliente</h5></div>
             <div class="card-body">
                 <form action="${pageContext.request.contextPath}/clientes" method="POST">
                     <input type="hidden" name="accion" value="actualizar">

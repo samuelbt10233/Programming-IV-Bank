@@ -1,0 +1,205 @@
+/* Créditos BBB: estilo claro índigo sobre Bootstrap 4 */
+:root {
+    --fondo: #f5f6f8;
+    --riel: #ebedf2;
+    --borde: #e3e6ec;
+    --linea: #eef0f3;
+    --texto: #1f2330;
+    --suave: #6b7080;
+    --acento: #4650b8;
+    --acento-oscuro: #3a43a0;
+    --acento-claro: #eceefa;
+    --sombra: 0 1px 3px rgba(20, 24, 40, .07);
+    --r-caja: 6px;
+    --r-control: 4px;
+    --r-etiqueta: 3px;
+}
+
+body {
+    font-family: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: .9375rem;
+}
+
+h1, h2, h3, h4, h5, h6, .h2 { font-weight: 600; letter-spacing: -.01em; }
+.text-muted { color: var(--suave) !important; }
+.table, .h2, .display-4 { font-variant-numeric: tabular-nums; }
+a { color: var(--acento); }
+a:hover { color: var(--acento-oscuro); }
+
+/* ---------- Layout: riel, barra superior y contenido ---------- */
+.riel {
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    width: 84px;
+    background: var(--riel);
+    border-right: 1px solid var(--borde);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    z-index: 1030;
+}
+.riel-logo {
+    width: 38px; height: 38px;
+    border-radius: var(--r-caja);
+    background: var(--acento);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.05rem;
+    margin-bottom: 16px;
+}
+.riel-logo:hover { color: #fff; text-decoration: none; }
+.riel-item {
+    position: relative;
+    width: 70px;
+    padding: 9px 0 7px;
+    margin-bottom: 4px;
+    border-radius: var(--r-control);
+    text-align: center;
+    font-size: .72rem;
+    color: #5b6170;
+    line-height: 1.25;
+}
+.riel-item i { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+.riel-item:hover { background: rgba(255, 255, 255, .6); color: var(--texto); text-decoration: none; }
+.riel-item.activo {
+    background: #fff;
+    color: var(--acento);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+}
+.riel-item.activo::before {
+    content: "";
+    position: absolute;
+    left: -7px; top: 10px; bottom: 10px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--acento);
+}
+
+.area { margin-left: 84px; min-height: 100vh; display: flex; flex-direction: column; }
+.barra-sup {
+    height: 54px;
+    background: #fff;
+    border-bottom: 1px solid var(--borde);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px;
+    position: sticky; top: 0; z-index: 1020;
+}
+.barra-sup .marca { font-weight: 600; color: var(--texto); }
+.barra-sup .usuario { display: flex; align-items: center; gap: 12px; font-size: .875rem; color: var(--suave); }
+.etiqueta-rol {
+    font-size: .7rem; font-weight: 600; letter-spacing: .03em;
+    padding: 2px 8px; border-radius: var(--r-etiqueta);
+    background: var(--acento-claro); color: var(--acento);
+}
+.btn-salir { background: none; border: 0; padding: 0; color: var(--acento); font-weight: 500; font-size: .875rem; cursor: pointer; }
+.btn-salir:hover { color: var(--acento-oscuro); text-decoration: underline; }
+
+.contenido { flex: 1; padding: 28px 32px; max-width: 1400px; width: 100%; }
+.titulo-pagina { font-size: 1.6rem; margin-bottom: 4px; }
+.subtitulo-pagina { color: var(--suave); margin-bottom: 20px; }
+.pie { padding: 14px 32px; font-size: .78rem; color: var(--suave); }
+
+/* ---------- Login ---------- */
+.pagina-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+.caja-login {
+    width: 100%; max-width: 360px;
+    background: #fff;
+    border-radius: var(--r-caja);
+    box-shadow: 0 2px 12px rgba(20, 24, 40, .08);
+    padding: 32px 30px;
+}
+.caja-login .riel-logo { margin-bottom: 18px; }
+.caja-login h1 { font-size: 1.35rem; margin-bottom: 2px; }
+
+/* ---------- Componentes de Bootstrap ---------- */
+.card {
+    border: 0;
+    border-radius: var(--r-caja);
+    box-shadow: var(--sombra);
+}
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid var(--linea);
+    padding: 12px 18px;
+}
+.card-header:first-child { border-radius: var(--r-caja) var(--r-caja) 0 0; }
+.card-header h5 { font-size: 1rem; }
+.card-footer { background: #fff; border-top: 1px solid var(--linea); }
+.card-footer:last-child { border-radius: 0 0 var(--r-caja) var(--r-caja); }
+.card-body { padding: 16px 18px; }
+.card.border-primary { box-shadow: var(--sombra), inset 0 0 0 1px var(--acento); }
+
+.table { color: var(--texto); margin-bottom: 0; }
+.table th, .table td { border-top: 1px solid var(--linea); padding: .65rem 1rem; vertical-align: middle; }
+.table thead th, .table .thead-light th, .table .thead-dark th {
+    background: #fafbfc;
+    color: var(--suave);
+    font-size: .78rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--linea);
+    border-top: 0;
+}
+.table-striped tbody tr:nth-of-type(odd) { background: #fbfbfd; }
+.table-hover tbody tr:hover { background: #f6f7fb; }
+
+.btn { border-radius: var(--r-control); font-weight: 500; }
+.btn-primary { background: var(--acento); border-color: var(--acento); }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:not(:disabled):not(.disabled):active {
+    background: var(--acento-oscuro); border-color: var(--acento-oscuro);
+}
+.btn-outline-primary { color: var(--acento); border-color: #d5d8f0; background: #fff; }
+.btn-outline-primary:hover, .btn-outline-primary:not(:disabled):not(.disabled):active {
+    background: var(--acento-claro); color: var(--acento); border-color: #c5c9ec;
+}
+.btn-secondary { background: #fff; color: var(--acento); border: 1px solid #d5d8f0; }
+.btn-secondary:hover { background: var(--acento-claro); color: var(--acento); border-color: #c5c9ec; }
+.btn:focus, .form-control:focus { box-shadow: 0 0 0 3px rgba(70, 80, 184, .18); }
+
+.form-control, .custom-select { border-radius: var(--r-control); border-color: #d6d9e0; }
+.form-control:focus { border-color: var(--acento); }
+label { font-size: .85rem; font-weight: 500; color: #4a5060; margin-bottom: .3rem; }
+
+.badge { border-radius: var(--r-etiqueta); font-weight: 600; padding: .3em .6em; }
+.badge-success { background: #e6f4ea; color: #1e7b3c; }
+.badge-danger { background: #fdecec; color: #b42318; }
+.badge-info { background: var(--acento-claro); color: var(--acento); }
+.badge-warning { background: #fdf3dc; color: #8a5a00; }
+.badge-light { background: var(--acento-claro); color: var(--acento); }
+
+.alert { border-radius: var(--r-caja); border: 0; box-shadow: var(--sombra); }
+.alert-success { background: #e9f6ee; color: #1e6b37; }
+.alert-danger { background: #fdeeee; color: #9f1f14; }
+.alert-info { background: var(--acento-claro); color: #2f3780; }
+.alert-warning { background: #fdf5e2; color: #7a5200; }
+
+.list-group-item { border-color: var(--linea); }
+.list-group-item.active { background: var(--acento); border-color: var(--acento); }
+.list-group-item-action:hover { background: #f6f7fb; }
+.lead { color: var(--suave); font-size: 1rem; }
+
+/* ---------- Celular: el riel pasa a ser una barra inferior ---------- */
+@media (max-width: 767.98px) {
+    .riel {
+        top: auto; right: 0;
+        width: auto; height: 62px;
+        flex-direction: row; justify-content: space-around;
+        padding: 0 4px;
+        border-right: 0; border-top: 1px solid var(--borde);
+    }
+    .riel-logo { display: none; }
+    .riel-item { width: auto; flex: 1; margin: 0; padding: 8px 0 6px; font-size: .66rem; }
+    .riel-item.activo::before { left: 25%; right: 25%; top: -1px; bottom: auto; width: auto; height: 3px; }
+    .area { margin-left: 0; padding-bottom: 62px; }
+    .barra-sup { padding: 0 16px; }
+    .barra-sup .nombre { display: none; }
+    .contenido { padding: 20px 16px; }
+}
+
+/* Resultado del crédito (detalle): tonos suaves en lugar de bloques saturados */
+.card.bg-success.text-white { background: #e9f6ee !important; color: #1e6b37 !important; box-shadow: var(--sombra), inset 3px 0 0 #2e9d55; }
+.card.bg-danger.text-white { background: #fdeeee !important; color: #9f1f14 !important; box-shadow: var(--sombra), inset 3px 0 0 #d23f31; }
+.contenido .sticky-top { top: 74px; z-index: 10; }

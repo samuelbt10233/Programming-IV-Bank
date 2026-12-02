@@ -5,6 +5,7 @@
 <c:set var="raiz" value="${pageContext.request.contextPath}"/>
 <jsp:include page="/WEB-INF/paginas/comunes/cabecero.jsp">
     <jsp:param name="titulo" value="Hola, ${usuario.saludo}"/>
+    <jsp:param name="subtitulo" value="${hoy}"/>
 </jsp:include>
 
 <c:choose>
