@@ -4,11 +4,6 @@
     <jsp:param name="titulo" value="Liquidación de salarios"/>
 </jsp:include>
 
-<p>
-    El salario normal es el básico menos la retención. A él se suma una comisión por cada crédito aprobado
-    en el que participó el empleado, calculada sobre el monto solicitado.
-</p>
-
 <div class="row mb-3">
     <div class="col-md-6 mb-2">
         <div class="card text-center"><div class="card-body">

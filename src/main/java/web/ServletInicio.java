@@ -3,32 +3,60 @@ package web;
 import datos.*;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.*;
 import negocio.Credito;
+import negocio.Empleado;
+import servicios.ServLiquidacionSalario;
+import servicios.ServResumen;
 
 /**
- * Pagina de inicio con el resumen de cada paso del proceso.
+ * Pagina de inicio con el trabajo diario de cada rol.
  */
 @WebServlet("/inicio")
 public class ServletInicio extends HttpServlet {
 
+    private static final int RECIENTES = 5;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        boolean asesor = Acceso.esAsesor(request);
-        Integer empleadoId = Acceso.usuario(request).getEmpleadoId();
+        UsuarioSesion usuario = Acceso.usuario(request);
         CreditoDaoJDBC creditoDao = new CreditoDaoJDBC();
-        ClienteDaoJDBC clienteDao = new ClienteDaoJDBC();
-        List<Credito> creditos = asesor ? creditoDao.listarPorAsesor(empleadoId) : creditoDao.listar();
-        long aprobados = creditos.stream().filter(Credito::esAprobado).count();
-        if (!asesor) {
-            request.setAttribute("totalEmpleados", new EmpleadoDaoJDBC().listar().size());
+        ServResumen resumen = new ServResumen();
+        ServLiquidacionSalario liquidacion = new ServLiquidacionSalario();
+
+        if (usuario.getRol() == Rol.ADMIN) {
+            List<Empleado> empleados = new EmpleadoDaoJDBC().listar();
+            List<Credito> creditos = creditoDao.listar();
+            Map<Integer, String> usuarios = new UsuarioDaoJDBC().nombresPorEmpleado();
+            request.setAttribute("totalEmpleados", empleados.size());
+            request.setAttribute("totalClientes", new ClienteDaoJDBC().listar().size());
+            request.setAttribute("totalCreditos", creditos.size());
+            request.setAttribute("creditosAprobados", creditos.stream().filter(Credito::esAprobado).count());
+            request.setAttribute("totalNomina", empleados.stream()
+                    .mapToDouble(e -> liquidacion.liquidar(e, creditos).getSalarioTotal()).sum());
+            request.setAttribute("sinUsuario", empleados.stream()
+                    .filter(e -> !usuarios.containsKey(e.getId())).collect(Collectors.toList()));
+        } else {
+            int empleadoId = usuario.getEmpleadoId();
+            Empleado empleado = new EmpleadoDaoJDBC().encontrar(empleadoId);
+            List<Credito> creditos = usuario.getRol() == Rol.ASESOR
+                    ? creditoDao.listarPorAsesor(empleadoId)
+                    : resumen.participados(empleado, creditoDao.listar());
+            long aprobados = creditos.stream().filter(Credito::esAprobado).count();
+            if (usuario.getRol() == Rol.ASESOR) {
+                request.setAttribute("misClientes", new ClienteDaoJDBC().listarPorAsesor(empleadoId).size());
+            }
+            request.setAttribute("misCreditos", creditos.size());
+            request.setAttribute("aprobados", aprobados);
+            request.setAttribute("rechazados", creditos.size() - aprobados);
+            request.setAttribute("misComisiones", liquidacion.liquidar(empleado, creditos).getTotalComisiones());
+            request.setAttribute("recientes", resumen.recientes(creditos, RECIENTES));
         }
-        request.setAttribute("totalClientes", (asesor ? clienteDao.listarPorAsesor(empleadoId) : clienteDao.listar()).size());
-        request.setAttribute("totalCreditos", creditos.size());
-        request.setAttribute("creditosAprobados", aprobados);
         request.getRequestDispatcher("/WEB-INF/paginas/inicio.jsp").forward(request, response);
     }
 }
