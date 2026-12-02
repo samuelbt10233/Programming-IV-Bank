@@ -184,15 +184,15 @@
           </marker>
         </defs>
 
-        <rect class="bx" x="210" y="16" width="300" height="52" rx="8"/>
+        <rect class="bx" x="180" y="16" width="360" height="52" rx="8"/>
         <text class="t-big" x="360" y="38" text-anchor="middle">Navegador</text>
-        <text class="t-sub" x="360" y="56" text-anchor="middle">HTML + Bootstrap 4 · formularios POST</text>
+        <text class="t-sub" x="360" y="56" text-anchor="middle">HTML + Bootstrap 4 + css/app.css · formularios POST</text>
 
         <path class="wire" d="M360,68 V102" marker-end="url(#flecha)"/>
         <text class="t-wire" x="370" y="90">HTTP</text>
         <rect class="bx" x="20" y="104" width="680" height="46" rx="8"/>
         <text class="t-name" x="36" y="124">FiltroCodificacion · FiltroAutenticacion  ·  @WebFilter("/*")</text>
-        <text class="t-sub" x="36" y="141">UTF-8 en toda petición · sin sesión solo pasa /login; el resto redirige al login</text>
+        <text class="t-sub" x="36" y="141">UTF-8 en toda petición · sin sesión solo pasan /login y /css/; el resto redirige al login</text>
 
         <path class="wire" d="M360,150 V184" marker-end="url(#flecha)"/>
         <rect class="grp" x="20" y="186" width="680" height="150" rx="10"/>
@@ -201,7 +201,7 @@
         <rect class="bx" x="32" y="218" width="124" height="74" rx="6"/>
         <text class="t-name" x="44" y="240">ServletInicio</text>
         <text class="t-sub" x="44" y="258">/inicio</text>
-        <text class="t-sub" x="44" y="284">contadores</text>
+        <text class="t-sub" x="44" y="284">resumen por rol</text>
 
         <rect class="bx" x="166" y="218" width="124" height="74" rx="6"/>
         <text class="t-name" x="178" y="240">ServletEmpleado</text>
@@ -225,22 +225,24 @@
         <text class="t-sub" x="580" y="258">/liquidacion</text>
         <text class="t-sub" x="580" y="284">nómina</text>
 
-        <rect class="bx" x="32" y="300" width="250" height="28" rx="6"/>
+        <rect class="bx" x="32" y="300" width="232" height="28" rx="6"/>
         <text class="t-name" x="44" y="318">ServletLogin</text>
-        <text class="t-sub" x="140" y="318">/login · /logout</text>
-        <rect class="bx" x="292" y="300" width="400" height="28" rx="6"/>
-        <text class="t-name" x="304" y="318">Acceso</text>
-        <text class="t-sub" x="364" y="318">rol y dueño en el servidor · 403 si no</text>
+        <text class="t-sub" x="132" y="318">/login · /logout</text>
+        <rect class="bx" x="272" y="300" width="182" height="28" rx="6"/>
+        <text class="t-name" x="284" y="318">ServletInstructivo</text>
+        <rect class="bx" x="462" y="300" width="230" height="28" rx="6"/>
+        <text class="t-name" x="474" y="318">Acceso</text>
+        <text class="t-sub" x="526" y="318">rol y dueño · 403 si no</text>
 
         <path class="wire" d="M700,245 H728" marker-end="url(#flecha)"/>
         <rect class="bx" x="730" y="186" width="210" height="118" rx="8"/>
         <text class="t-name" x="744" y="208">Vistas JSP (forward)</text>
         <text class="t-sub" x="744" y="226">WEB-INF/paginas/</text>
-        <text class="t-sub" x="744" y="246">inicio · empleados</text>
-        <text class="t-sub" x="744" y="262">clientes · creditos</text>
-        <text class="t-sub" x="744" y="278">detalleCredito</text>
-        <text class="t-sub" x="744" y="294">liquidacion · login · error</text>
-        <path class="wire" d="M835,186 V42 H514" marker-end="url(#flecha)"/>
+        <text class="t-sub" x="744" y="246">inicio · empleados · clientes</text>
+        <text class="t-sub" x="744" y="262">creditos · detalleCredito</text>
+        <text class="t-sub" x="744" y="278">liquidacion · instructivo</text>
+        <text class="t-sub" x="744" y="294">login · error · comunes/</text>
+        <path class="wire" d="M835,186 V42 H544" marker-end="url(#flecha)"/>
         <text class="t-wire" x="845" y="120">HTML</text>
 
         <g transform="translate(0,32)">
@@ -268,9 +270,9 @@
         <text class="t-sub" x="44" y="530">Vinculacion</text>
         <rect class="bx" x="212" y="462" width="176" height="76" rx="6"/>
         <text class="t-name" x="224" y="482">servicios</text>
-        <text class="t-sub" x="224" y="500">ServLiquidacionSalario</text>
-        <text class="t-sub" x="224" y="514">ServContrasenas</text>
-        <text class="t-sub" x="224" y="530">PBKDF2 · 120 000 it.</text>
+        <text class="t-sub" x="224" y="498">ServLiquidacionSalario</text>
+        <text class="t-sub" x="224" y="512">ServResumen (inicio)</text>
+        <text class="t-sub" x="224" y="526">ServContrasenas (PBKDF2)</text>
 
         <rect class="grp" x="420" y="350" width="280" height="200" rx="10"/>
         <text class="t-grp" x="432" y="370">datos · DAO JDBC</text>
@@ -296,10 +298,10 @@
         <text class="t-sub" x="756" y="496">cliente</text>
         <text class="t-sub" x="756" y="512">credito</text>
         <text class="t-sub" x="756" y="528">usuario</text>
-        <text class="t-sub" x="756" y="550">localhost:3306</text>
+        <text class="t-sub" x="756" y="550">local o Railway</text>
 
         <rect class="bx" x="20" y="590" width="680" height="34" rx="6"/>
-        <text class="t-sub" x="36" y="611">Tomcat 9 o GlassFish 5 · WAR creditosBBB-web · contexto /creditosBBB-web</text>
+        <text class="t-sub" x="36" y="611">Tomcat 9 o GlassFish 5 · WAR creditosBBB-web · en Railway: Docker con Tomcat 9 en bank.sbarragan.dev</text>
         </g>
       </svg>
     </div>
@@ -314,20 +316,21 @@
     <div class="section-head">
       <span class="eyebrow">Uso</span>
       <h2>Qué hace cada pantalla</h2>
-      <p>El orden de la barra de navegación sigue el flujo de trabajo: primero los empleados, luego los clientes, después los créditos y al final la liquidación. La barra solo muestra lo que el rol puede usar, pero cada permiso se valida también en el servidor (GET y POST): lo que no corresponde responde 403.</p>
+      <p>El riel lateral de navegación (barra inferior en el celular) sigue el flujo de trabajo: primero los empleados, luego los clientes, después los créditos y al final la liquidación. Solo muestra lo que el rol puede usar, pero cada permiso se valida también en el servidor (GET y POST): lo que no corresponde responde 403.</p>
     </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Pantalla</th><th>Ruta</th><th>Qué permite</th></tr></thead>
         <tbody>
           <tr><td>Iniciar sesión</td><td><span class="mono">/login</span></td><td>Usuario y contraseña. Si fallan, el mensaje es siempre "Usuario o contraseña incorrectos". Al entrar se crea una sesión nueva; <span class="mono">/logout</span> la cierra (solo por POST) y la sesión vence a los 30 minutos sin uso.</td></tr>
-          <tr><td>Inicio</td><td><span class="mono">/inicio</span></td><td>Contadores de empleados, clientes y créditos (aprobados), filtrados según el rol, y la tabla de tipos de crédito.</td></tr>
+          <tr><td>Inicio</td><td><span class="mono">/inicio</span></td><td>El trabajo del día según el rol, con el saludo «Hola, <em>rol</em> <em>apellido</em>» y la fecha. El administrador ve totales de empleados, clientes, créditos y nómina, y los empleados sin usuario. El asesor ve sus clientes, sus créditos (aprobados y no aprobados), sus comisiones y sus créditos recientes, con accesos a «Nuevo crédito» y «Nuevo cliente». El director ve los créditos en que participó, sus comisiones y los recientes.</td></tr>
           <tr><td>Empleados</td><td><span class="mono">/empleados</span></td><td>El administrador registra asesores y directores con salario básico y retención, y les crea su usuario y contraseña en la misma transacción; también puede asignar usuario a empleados que ya existían. El director solo los consulta. Valida cédula única, usuario único y que la retención no supere el salario.</td></tr>
           <tr><td>Clientes</td><td><span class="mono">/clientes</span></td><td>El asesor registra al cliente con ingresos, egresos, antigüedad y vinculación. Se ven su cuota máxima (35 %) y si su superávit alcanza. Cada fila tiene <strong>Editar</strong> y <strong>Eliminar</strong>; un cliente con créditos no se puede eliminar.</td></tr>
           <tr><td>Editar cliente</td><td><span class="mono">/clientes?accion=editar&amp;idCliente=N</span></td><td>Formulario con los datos actuales. Los cambios de ingresos y egresos aplican a los créditos nuevos; los ya registrados conservan los datos con los que se evaluaron.</td></tr>
           <tr><td>Créditos</td><td><span class="mono">/creditos</span></td><td>Simular un crédito con cliente, asesor, director, tipo, monto y plazo. El formulario propone el plazo mínimo del tipo y el asesor del cliente.</td></tr>
           <tr><td>Detalle del crédito</td><td><span class="mono">/creditos?accion=ver&amp;idCredito=N</span></td><td>La decisión y su motivo, el plazo adecuado si hace falta, las comisiones y, si se aprueba, la amortización con sus totales.</td></tr>
           <tr><td>Liquidación</td><td><span class="mono">/liquidacion</span></td><td>El salario de cada empleado: básico menos retención, más la comisión de cada crédito aprobado en el que participó.</td></tr>
+          <tr><td>Instructivo</td><td><span class="mono">/instructivo</span></td><td>Solo para el administrador: guía de cada sección, las reglas de aprobación y los permisos por rol, con un índice fijo.</td></tr>
         </tbody>
       </table>
     </div>
@@ -339,11 +342,13 @@
       <table>
         <thead><tr><th>Pantalla</th><th>Administrador</th><th>Asesor</th><th>Director</th></tr></thead>
         <tbody>
+          <tr><td>Inicio</td><td>totales y empleados sin usuario</td><td>sus clientes, créditos y comisiones</td><td>créditos en que participó y comisiones</td></tr>
           <tr><td>Empleados</td><td>registrar y crear su usuario</td><td>—</td><td>solo ver</td></tr>
           <tr><td>Clientes</td><td>ver todos</td><td>crear, editar y eliminar los suyos</td><td>ver todos</td></tr>
           <tr><td>Solicitar crédito</td><td>—</td><td>sí; él queda como asesor</td><td>—</td></tr>
           <tr><td>Ver créditos</td><td>todos</td><td>los suyos</td><td>todos</td></tr>
           <tr><td>Liquidación</td><td>la de cualquiera</td><td>solo la propia</td><td>solo la propia</td></tr>
+          <tr><td>Instructivo</td><td>sí</td><td>— (403)</td><td>— (403)</td></tr>
         </tbody>
       </table>
     </div>
@@ -533,11 +538,11 @@
     </div>
     <div class="uml">
       <figure>
-        <figcaption><h3>Casos de uso</h3><p>Doce casos de uso con tres actores (administrador, asesor y director). Todos incluyen «Iniciar sesión»; la aprobación del crédito es automática.</p></figcaption>
+        <figcaption><h3>Casos de uso</h3><p>Catorce casos de uso con tres actores (administrador, asesor y director). Todos incluyen «Iniciar sesión», tras el cual cada rol ve su inicio del día (CU13); el instructivo (CU14) es solo del administrador. La aprobación del crédito es automática.</p></figcaption>
         <div class="figure uml-img"><img src="diagramas/casos_de_uso.svg" alt="Diagrama de casos de uso del simulador de créditos BBB" style="min-width: 900px;"></div>
       </figure>
       <figure>
-        <figcaption><h3>Clases</h3><p>Paquetes <code>negocio</code> y <code>servicios</code>: la herencia Persona → Empleado → Asesor / Director, el crédito y sus enumeraciones. El paquete de seguridad agrupa <code>Usuario</code>, <code>Rol</code>, <code>UsuarioDaoJDBC</code>, <code>ServContrasenas</code>, <code>UsuarioSesion</code> y las clases web del login.</p></figcaption>
+        <figcaption><h3>Clases</h3><p>Paquetes <code>negocio</code> y <code>servicios</code>: la herencia Persona → Empleado → Asesor / Director, el crédito y sus enumeraciones. El paquete de seguridad agrupa <code>Usuario</code>, <code>Rol</code>, <code>UsuarioDaoJDBC</code>, <code>ServContrasenas</code>, <code>UsuarioSesion</code> (con el apellido y <code>getSaludo()</code>) y las clases web del login. El último paquete reúne el inicio por rol: <code>ServletInicio</code>, <code>ServResumen</code> y <code>ServletInstructivo</code>.</p></figcaption>
         <div class="figure uml-img"><img src="diagramas/clases.svg" alt="Diagrama de clases del dominio" style="min-width: 1000px;"></div>
       </figure>
       <figure>
@@ -547,6 +552,10 @@
       <figure>
         <figcaption><h3>Secuencia · Ver detalle del crédito</h3><p>Reconstrucción del crédito, comisiones, liquidación y lo que pinta la JSP según la decisión.</p></figcaption>
         <div class="figure uml-img"><img src="diagramas/secuencia_detalle_credito.svg" alt="Diagrama de secuencia de ver detalle del crédito" style="min-width: 1000px;"></div>
+      </figure>
+      <figure>
+        <figcaption><h3>Secuencia · Ver inicio del día</h3><p>Qué consulta <code>ServletInicio</code> para cada rol, cuándo cierra la sesión de un usuario sin empleado y cómo la JSP arma el saludo y la fecha.</p></figcaption>
+        <div class="figure uml-img"><img src="diagramas/secuencia_inicio.svg" alt="Diagrama de secuencia de ver inicio del día" style="min-width: 1000px;"></div>
       </figure>
     </div>
   </section>
@@ -577,20 +586,22 @@ mysql -uroot &lt; sql/datos_prueba.sql</pre><p>Si la base se creó antes de la e
 │                               usuario_aplicacion.sql
 ├─ distribucion/                lanzador para Windows (Iniciar-CreditosBBB.cmd / .ps1)
 ├─ docs/arquitectura.html       este documento
-├─ docs/diagramas/              casos de uso, clases y secuencia (SVG + PNG)
+├─ docs/diagramas/              casos de uso, clases, secuencias y modelo ER (SVG + PNG y generadores .py)
 └─ src/
    ├─ main/java/
    │  ├─ negocio/               Persona, Empleado, Asesor, Director, Cliente, Credito,
    │  │                         tipoCredito, Vinculacion, FilaAmortizacion
-   │  ├─ servicios/             ServLiquidacionSalario, ServContrasenas
+   │  ├─ servicios/             ServLiquidacionSalario, ServContrasenas, ServResumen
    │  ├─ datos/                 Conexion, DatosException, EmpleadoDaoJDBC, ClienteDaoJDBC, CreditoDaoJDBC,
    │  │                         UsuarioDaoJDBC, Usuario, Rol
    │  └─ web/                   ServletInicio, ServletEmpleado, ServletCliente, ServletCredito,
-   │                            ServletLiquidacion, ServletLogin, Peticiones, Acceso, UsuarioSesion,
+   │                            ServletLiquidacion, ServletLogin, ServletInstructivo, Peticiones, Acceso, UsuarioSesion,
    │                            FiltroCodificacion, FiltroAutenticacion
+   ├─ main/webapp/              css/app.css (estilo claro índigo, IBM Plex Sans)
    ├─ main/webapp/WEB-INF/      web.xml · glassfish-web.xml · paginas/*.jsp
    ├─ test/java/negocio/        CreditoTest (9) · LiquidacionTest (3)
-   ├─ test/java/servicios/      ServContrasenasTest (3)
+   ├─ test/java/servicios/      ServContrasenasTest (3) · ServResumenTest (4)
+   ├─ test/java/web/            UsuarioSesionTest (4)
    └─ test/java/datos/          ClienteDaoIntegracionTest · UsuarioDaoIntegracionTest (MySQL real)</pre>
   </section>
 

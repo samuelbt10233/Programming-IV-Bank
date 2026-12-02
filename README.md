@@ -176,9 +176,11 @@ Comisión del asesor $75.000 y del director $125.000.
 ## Documentación
 
 - `docs/arquitectura.html`: capas, pantallas, reglas, cálculo, liquidación, modelo de datos y diagramas UML.
-- `docs/diagramas/`: casos de uso, clases, secuencia y modelo entidad-relación (SVG y PNG).
-  `modelo_entidad_relacion.svg` se genera desde el esquema con
-  `python3 docs/diagramas/gen_er.py docs/diagramas/modelo_entidad_relacion.svg`.
+- `docs/diagramas/`: casos de uso (14, con el inicio del día y el instructivo), clases (con el inicio por rol),
+  secuencias (simular crédito, ver detalle y ver inicio del día) y modelo entidad-relación, en SVG y PNG.
+  Dos se generan con un script:
+  `python3 docs/diagramas/gen_er.py docs/diagramas/modelo_entidad_relacion.svg` y
+  `python3 docs/diagramas/gen_secuencia_inicio.py docs/diagramas/secuencia_inicio.svg`.
 - `docs/modelo-entidad-relacion.png`: el mismo modelo ER actualizado (las cuatro tablas, las columnas
   `ingresos_cliente` y `egresos_cliente` y la cardinalidad corregida: un asesor atiende muchos clientes).
 - `docs/arquitectura.png`: exportado de Lucidchart
