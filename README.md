@@ -37,6 +37,15 @@ también en el servidor (si no corresponde, responde 403).
 | Solicitar crédito | — | sí; él queda como asesor | — |
 | Ver créditos | todos | los suyos | todos |
 | Liquidación | la de cualquiera | solo la propia | solo la propia |
+| Instructivo | sí | — | — |
+
+Cada rol tiene su propio inicio, con su trabajo diario:
+
+- **Asesor:** accesos a "Nuevo crédito" y "Nuevo cliente", sus clientes, sus créditos, sus comisiones y
+  sus 5 créditos más recientes.
+- **Director:** los créditos en los que es director, su comisión y los más recientes.
+- **Administrador:** los totales, la nómina, los empleados sin usuario y el enlace al Instructivo
+  (`/instructivo`), que explica cada sección, las reglas y los permisos.
 
 Las contraseñas se guardan con PBKDF2 (nunca en claro). Los usuarios de prueba y sus contraseñas están
 solo en `sql/datos_prueba.sql`. Si la base ya tenía empleados, tras `migracion_02` el administrador les da
@@ -48,15 +57,15 @@ usuario con "Asignar usuario" en la pantalla Empleados.
 src/main/java/
   negocio/     Persona, Empleado (abstracta), Asesor, Director, Cliente, Credito,
                tipoCredito, Vinculacion, FilaAmortizacion   ← lógica del CLI
-  servicios/   ServLiquidacionSalario, ServContrasenas (PBKDF2)
+  servicios/   ServLiquidacionSalario, ServContrasenas (PBKDF2), ServResumen (inicio)
   datos/       Conexion (pool DBCP2), EmpleadoDaoJDBC, ClienteDaoJDBC, CreditoDaoJDBC,
                UsuarioDaoJDBC, Usuario, Rol
   web/         ServletInicio, ServletEmpleado, ServletCliente, ServletCredito,
-               ServletLiquidacion, ServletLogin, Peticiones, Acceso, UsuarioSesion,
+               ServletLiquidacion, ServletLogin, ServletInstructivo, Peticiones, Acceso, UsuarioSesion,
                FiltroCodificacion (UTF-8), FiltroAutenticacion
 src/main/webapp/WEB-INF/paginas/   vistas JSP (Bootstrap 4)
 src/test/java/negocio/             12 pruebas JUnit que reproducen los resultados del CLI
-src/test/java/servicios/           3 pruebas de ServContrasenas
+src/test/java/servicios/           3 pruebas de ServContrasenas y 4 de ServResumen
 src/test/java/datos/               2 pruebas de integración (clientes y usuarios) contra MySQL real
 sql/                               esquema, datos de prueba, migraciones y usuario opcional
 distribucion/                      lanzador para Windows
@@ -147,14 +156,14 @@ Railway no están en este repo: las tiene el equipo.
 mvn test
 ```
 
-Corre las 15 pruebas unitarias (12 de negocio y 3 de `ServContrasenas`). Las pruebas de integración usan MySQL real y se omiten por defecto; con la
+Corre las 19 pruebas unitarias (12 de negocio, 3 de `ServContrasenas` y 4 de `ServResumen`). Las pruebas de integración usan MySQL real y se omiten por defecto; con la
 base creada se activa así:
 
 ```
 mvn -Dcreditos.db.integration=true test
 ```
 
-Son 2 pruebas (17 en total con las unitarias), una por clase. `ClienteDaoIntegracionTest` crea un asesor, un director y un cliente temporales; registra, consulta y edita el cliente; registra un
+Son 2 pruebas (21 en total con las unitarias), una por clase. `ClienteDaoIntegracionTest` crea un asesor, un director y un cliente temporales; registra, consulta y edita el cliente; registra un
 crédito y comprueba que sigue aprobado (y con su comisión) después de editar los ingresos del cliente;
 verifica que la base impide eliminar un cliente con créditos y borra sus datos al terminar. `UsuarioDaoIntegracionTest` registra un empleado con su usuario, lo busca, comprueba al administrador, que un usuario repetido falla sin dejar el empleado creado (una sola transacción) y que un empleado no puede tener dos usuarios.
 

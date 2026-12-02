@@ -26,7 +26,10 @@
                             </c:if>
                             <li class="nav-item mr-3"><a class="nav-link ${ruta == '/clientes' ? 'active' : ''}" href="${pageContext.request.contextPath}/clientes">Clientes</a></li>
                             <li class="nav-item mr-3"><a class="nav-link ${ruta == '/creditos' ? 'active' : ''}" href="${pageContext.request.contextPath}/creditos">Créditos</a></li>
-                            <li class="nav-item"><a class="nav-link ${ruta == '/liquidacion' ? 'active' : ''}" href="${pageContext.request.contextPath}/liquidacion">Liquidación</a></li>
+                            <li class="nav-item mr-3"><a class="nav-link ${ruta == '/liquidacion' ? 'active' : ''}" href="${pageContext.request.contextPath}/liquidacion">Liquidación</a></li>
+                            <c:if test="${sessionScope.usuario.rol == 'ADMIN'}">
+                                <li class="nav-item"><a class="nav-link ${ruta == '/instructivo' ? 'active' : ''}" href="${pageContext.request.contextPath}/instructivo">Instructivo</a></li>
+                            </c:if>
                         </ul>
                         <form class="form-inline ml-md-auto" action="${pageContext.request.contextPath}/logout" method="post">
                             <span class="navbar-text text-white mr-2"><c:out value="${sessionScope.usuario.nombreCompleto != null ? sessionScope.usuario.nombreCompleto : sessionScope.usuario.nombreUsuario}"/></span>
