@@ -29,11 +29,11 @@
                     <div class="form-row">
                         <div class="form-group col-sm-6">
                             <label for="ingreso">Ingreso mensual</label>
-                            <input type="number" class="form-control" id="ingreso" name="ingreso" min="0" step="any" value="${cliente.ingreso}" required>
+                            <input type="number" class="form-control" id="ingreso" name="ingreso" min="0" step="any" value="${cliente.ingreso % 1 == 0 ? Math.round(cliente.ingreso) : cliente.ingreso}" required>
                         </div>
                         <div class="form-group col-sm-6">
                             <label for="egreso">Egreso mensual</label>
-                            <input type="number" class="form-control" id="egreso" name="egreso" min="0" step="any" value="${cliente.egresos}" required>
+                            <input type="number" class="form-control" id="egreso" name="egreso" min="0" step="any" value="${cliente.egresos % 1 == 0 ? Math.round(cliente.egresos) : cliente.egresos}" required>
                         </div>
                     </div>
                     <div class="form-row">

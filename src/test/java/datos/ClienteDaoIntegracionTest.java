@@ -113,6 +113,24 @@ public class ClienteDaoIntegracionTest {
         }
     }
 
+    @Test
+    public void clienteConAsesorInexistenteNoSeReportaComoCedulaRepetida() {
+        Assume.assumeTrue("Use -Dcreditos.db.integration=true para habilitar MySQL",
+                Boolean.getBoolean("creditos.db.integration"));
+
+        Asesor inexistente = new Asesor();
+        inexistente.setId(Integer.MAX_VALUE);
+        Cliente cliente = new Cliente("Cliente", "Huerfano", 9100000000000L + (System.currentTimeMillis() % 10000000000L),
+                5000000, 1000000, Vinculacion.EMPLEADO);
+        cliente.setAsesor(inexistente);
+        try {
+            new ClienteDaoJDBC().insertar(cliente);
+            fail("La base debe rechazar un asesor que no existe");
+        } catch (DatosException ex) {
+            assertEquals("El asesor asignado al cliente ya no existe", ex.getMessage());
+        }
+    }
+
     private static int idPorCedula(List<Empleado> empleados, long cedula) {
         for (Empleado empleado : empleados) {
             if (empleado.getCedula() == cedula) {

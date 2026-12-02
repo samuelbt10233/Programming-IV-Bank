@@ -8,8 +8,9 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 /**
- * Exige una sesion iniciada en todas las rutas salvo /login. No lee parametros
- * para no interferir con la codificacion que fija FiltroCodificacion.
+ * Exige una sesion iniciada en todas las rutas salvo /login y la hoja de estilos
+ * (/css/), que el login necesita. No lee parametros para no interferir con la
+ * codificacion que fija FiltroCodificacion.
  */
 @WebFilter("/*")
 public class FiltroAutenticacion implements Filter {

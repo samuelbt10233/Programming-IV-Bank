@@ -89,7 +89,8 @@ a:hover { color: var(--acento-oscuro); }
     position: sticky; top: 0; z-index: 1020;
 }
 .barra-sup .marca { font-weight: 600; color: var(--texto); }
-.barra-sup .usuario { display: flex; align-items: center; gap: 12px; font-size: .875rem; color: var(--suave); }
+.barra-sup .usuario { display: flex; align-items: center; font-size: .875rem; color: var(--suave); }
+.barra-sup .usuario > *:not(:last-child) { margin-right: 12px; } /* en lugar de gap, para Safari anterior a 14.1 */
 .etiqueta-rol {
     font-size: .7rem; font-weight: 600; letter-spacing: .03em;
     padding: 2px 8px; border-radius: var(--r-etiqueta);
@@ -192,7 +193,10 @@ label { font-size: .85rem; font-weight: 500; color: #4a5060; margin-bottom: .3re
         border-right: 0; border-top: 1px solid var(--borde);
     }
     .riel-logo { display: none; }
-    .riel-item { width: auto; flex: 1; margin: 0; padding: 8px 0 6px; font-size: .66rem; }
+    .riel-item {
+        width: auto; flex: 1; min-width: 0; margin: 0; padding: 8px 2px 6px; font-size: .66rem;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     .riel-item.activo::before { left: 25%; right: 25%; top: -1px; bottom: auto; width: auto; height: 3px; }
     .area { margin-left: 0; padding-bottom: 62px; }
     .barra-sup { padding: 0 16px; }

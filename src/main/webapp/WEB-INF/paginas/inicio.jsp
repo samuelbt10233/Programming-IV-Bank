@@ -27,7 +27,7 @@
                 <div class="card h-100"><div class="card-body">
                     <h6 class="text-muted">Créditos</h6>
                     <p class="h2 mb-0">${totalCreditos}</p>
-                    <small class="text-muted">${creditosAprobados} aprobados</small>
+                    <small class="text-muted">${creditosAprobados}${creditosAprobados == 1 ? ' aprobado' : ' aprobados'}</small>
                 </div></div>
             </div>
             <div class="col-sm-6 col-lg-3 mb-3">
@@ -92,7 +92,7 @@
                 <div class="card h-100"><div class="card-body">
                     <h6 class="text-muted">${esAsesor ? 'Mis créditos' : 'Créditos que dirijo'}</h6>
                     <p class="h2 mb-0">${misCreditos}</p>
-                    <small class="text-muted">${aprobados} aprobados · ${rechazados} no aprobados</small>
+                    <small class="text-muted">${aprobados}${aprobados == 1 ? ' aprobado' : ' aprobados'} · ${rechazados}${rechazados == 1 ? ' no aprobado' : ' no aprobados'}</small>
                 </div></div>
             </div>
             <div class="col-sm-6 col-lg-4 mb-3">

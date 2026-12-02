@@ -85,7 +85,7 @@ public class ClienteDaoJDBC {
             }
             return stmt.executeUpdate();
         } catch (SQLIntegrityConstraintViolationException ex) {
-            throw new DatosException("Ya existe un cliente con la cédula " + cliente.getCedula(), ex);
+            throw restriccionVioladaAlGuardar(cliente, ex);
         } catch (SQLException ex) {
             throw new DatosException("No fue posible registrar el cliente", ex);
         }
@@ -109,10 +109,20 @@ public class ClienteDaoJDBC {
             stmt.setInt(9, cliente.getId());
             return stmt.executeUpdate();
         } catch (SQLIntegrityConstraintViolationException ex) {
-            throw new DatosException("Ya existe un cliente con la cédula " + cliente.getCedula(), ex);
+            throw restriccionVioladaAlGuardar(cliente, ex);
         } catch (SQLException ex) {
             throw new DatosException("No fue posible actualizar el cliente", ex);
         }
+    }
+
+    /**
+     * Distingue la cédula repetida (error 1062 de MySQL) del asesor que ya no existe (llave foránea).
+     */
+    private static DatosException restriccionVioladaAlGuardar(Cliente cliente, SQLIntegrityConstraintViolationException ex) {
+        if (ex.getErrorCode() == 1062) {
+            return new DatosException("Ya existe un cliente con la cédula " + cliente.getCedula(), ex);
+        }
+        return new DatosException("El asesor asignado al cliente ya no existe", ex);
     }
 
     public int eliminar(int idCliente) {
