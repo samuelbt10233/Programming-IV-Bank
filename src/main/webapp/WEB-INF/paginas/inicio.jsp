@@ -4,7 +4,7 @@
 <c:set var="usuario" value="${sessionScope.usuario}"/>
 <c:set var="raiz" value="${pageContext.request.contextPath}"/>
 <jsp:include page="/WEB-INF/paginas/comunes/cabecero.jsp">
-    <jsp:param name="titulo" value="${usuario.rol == 'ADMIN' ? 'Panel de administración' : 'Hola, ' += (empty usuario.nombreCompleto ? usuario.nombreUsuario : usuario.nombreCompleto)}"/>
+    <jsp:param name="titulo" value="Hola, ${usuario.saludo}"/>
 </jsp:include>
 
 <c:choose>

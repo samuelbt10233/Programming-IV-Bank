@@ -42,6 +42,7 @@ public class UsuarioDaoIntegracionTest {
             assertEquals(Rol.ASESOR, usuario.getRol());
             assertEquals(Integer.valueOf(asesor.getId()), usuario.getEmpleadoId());
             assertEquals("Prueba Usuario", usuario.getNombreCompleto());
+            assertEquals("Usuario", usuario.getApellido());
             assertTrue(contrasenas.verificar(clave, usuario.getClaveHash()));
             assertEquals(nombreUsuario, usuarioDao.nombresPorEmpleado().get(asesor.getId()));
             assertNull(usuarioDao.encontrarPorNombre("no_existe_" + base));

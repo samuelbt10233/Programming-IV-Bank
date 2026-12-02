@@ -8,6 +8,7 @@ public class Usuario {
     private Rol rol;
     private Integer empleadoId;
     private String nombreCompleto;
+    private String apellido;
 
     public int getId() {
         return id;
@@ -55,5 +56,14 @@ public class Usuario {
 
     public void setNombreCompleto(String nombreCompleto) {
         this.nombreCompleto = nombreCompleto;
+    }
+
+    /** Apellido del empleado; null para el administrador. */
+    public String getApellido() {
+        return apellido;
+    }
+
+    public void setApellido(String apellido) {
+        this.apellido = apellido;
     }
 }

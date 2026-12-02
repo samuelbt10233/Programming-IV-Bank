@@ -78,6 +78,7 @@ public class UsuarioDaoJDBC {
         } else {
             usuario.setEmpleadoId(empleadoId);
             usuario.setNombreCompleto(rs.getString("nombre") + " " + rs.getString("apellido"));
+            usuario.setApellido(rs.getString("apellido"));
         }
         return usuario;
     }

@@ -16,6 +16,7 @@ public class UsuarioSesion implements Serializable {
     private final Rol rol;
     private final Integer empleadoId;
     private final String nombreCompleto;
+    private final String apellido;
 
     public UsuarioSesion(Usuario usuario) {
         this.id = usuario.getId();
@@ -23,6 +24,7 @@ public class UsuarioSesion implements Serializable {
         this.rol = usuario.getRol();
         this.empleadoId = usuario.getEmpleadoId();
         this.nombreCompleto = usuario.getNombreCompleto();
+        this.apellido = usuario.getApellido();
     }
 
     public int getId() {
@@ -43,5 +45,14 @@ public class UsuarioSesion implements Serializable {
 
     public String getNombreCompleto() {
         return nombreCompleto;
+    }
+
+    /** Como se le saluda: "asesor Ruiz", "director Paz" o "administrador". */
+    public String getSaludo() {
+        if (rol == Rol.ADMIN) {
+            return "administrador";
+        }
+        String cargo = rol == Rol.DIRECTOR ? "director" : "asesor";
+        return cargo + " " + (apellido == null || apellido.isEmpty() ? nombreUsuario : apellido);
     }
 }
