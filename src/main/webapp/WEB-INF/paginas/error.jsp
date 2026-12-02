@@ -5,6 +5,11 @@
 </jsp:include>
 
 <c:set var="excepcion" value="${requestScope['javax.servlet.error.exception']}"/>
+<%-- Sin sesion no hay barra ni titulo: el error se muestra en una caja centrada --%>
+<c:if test="${empty sessionScope.usuario}">
+    <div class="caja-login">
+        <h1>${pageContext.errorData.statusCode == 403 ? 'Acceso denegado' : 'Ocurrió un error'}</h1>
+</c:if>
 <div class="alert alert-danger">
     <c:choose>
         <c:when test="${excepcion.getClass().name == 'datos.DatosException'}">
@@ -16,5 +21,8 @@
     </c:choose>
 </div>
 <a class="btn btn-light" href="${pageContext.request.contextPath}/inicio"><i class="fas fa-home"></i> Ir al inicio</a>
+<c:if test="${empty sessionScope.usuario}">
+    </div>
+</c:if>
 
 <jsp:include page="/WEB-INF/paginas/comunes/piePagina.jsp"/>
